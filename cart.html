@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1200, initial-scale=1.0">
+    <title>Cart - Plant Darbar</title>
+    <link rel="icon" type="image/png" href="assets/fevicon.png">
+    <link rel="shortcut icon" type="image/png" href="assets/fevicon.png">
+    <link rel="apple-touch-icon" href="assets/fevicon.png">
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="assets/Plant Darbar Logo.png" alt="Plant Darbar" class="logo-image">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li class="dropdown">
+                    <a href="products.html" class="nav-link">Products <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="products.html">All Products</a>
+                        <a href="products.html?category=bottles">Bottles</a>
+                        <a href="products.html?category=jars">Jars</a>
+                        <a href="repurposed.html">Repurposed</a>
+                    </div>
+                </li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="plant-news.html" class="nav-link">Plant News</a></li>
+                <li><a href="new-arrivals.html" class="nav-link">New Arrivals</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="cart.html" class="nav-link cart-link active"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-count">0</span></a></li>
+            </ul>
+            <div class="hamburger"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Your Cart</h1>
+            <p>Review your selected plants and customize quantities</p>
+            <div class="breadcrumb"><a href="index.html">Home</a> <i class="fas fa-chevron-right"></i> <span>Cart</span></div>
+        </div>
+    </section>
+
+    <section class="cart-section">
+        <div class="container">
+            <div class="cart-wrapper">
+                <div id="cartList" class="cart-list"></div>
+                <div class="cart-summary">
+                    <h3>Order Summary</h3>
+                    <div class="summary-row"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+                    <div class="summary-row"><span>Estimated Tax</span><span id="tax">₹0</span></div>
+                    <div class="summary-row total"><span>Total</span><span id="total">₹0</span></div>
+                    <div class="checkout-buttons">
+                        <button class="btn btn-primary" id="checkoutBtn"><i class="fas fa-lock"></i> Proceed to Checkout</button>
+                        <button class="btn btn-whatsapp" id="whatsappBtn"><i class="fab fa-whatsapp"></i> Order via WhatsApp</button>
+                    </div>
+                    <p class="muted" style="margin-top:.5rem">Secure checkout. We will not charge now.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/main.js"></script>
+    <script src="scripts/services-dynamic.js"></script>
+    <script src="scripts/cart.js"></script>
+</body>
+</html>
+
+

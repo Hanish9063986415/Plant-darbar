@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1200, initial-scale=1.0">
+    <title>Test Single Quick View - Plant Darbar</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .test-container {
+            padding: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+        .status {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .test-button {
+            background: #2d5a27;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #1e3d1a;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Single Quick View Test</h1>
+        <p>This page tests that only ONE Quick View panel can be open at a time.</p>
+        
+        <div class="test-section">
+            <h3>Test Products</h3>
+            <div class="product-card" data-id="a7831ad5-5f1e-45e5-a6ec-f9f178f9b498" data-category="indoor___balcony_plants" data-price="999" data-name="Money plant with Spiderman theme">
+                <div class="product-image">
+                    <i class="fas fa-leaf"></i>
+                    <div class="product-badge">Popular</div>
+                </div>
+                <div class="product-info">
+                    <h3>Money plant with Spiderman theme</h3>
+                    <p>Beautiful plant in upcycled sauce bottle</p>
+                    <div class="product-price">
+                        <span class="current-price">₹999</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-outline quick-view" data-id="a7831ad5-5f1e-45e5-a6ec-f9f178f9b498">
+                            <i class="fas fa-eye"></i> Quick View 1
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="933f7c0e-ab05-4d3d-a173-a8db332dbfb4" data-category="succulents" data-price="999" data-name="Jade Plant">
+                <div class="product-image">
+                    <i class="fas fa-gem"></i>
+                    <div class="product-badge">Healthy</div>
+                </div>
+                <div class="product-info">
+                    <h3>Jade Plant</h3>
+                    <p>Lucky jade plant in handcrafted ceramic pot</p>
+                    <div class="product-price">
+                        <span class="current-price">₹999</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-outline quick-view" data-id="933f7c0e-ab05-4d3d-a173-a8db332dbfb4">
+                            <i class="fas fa-eye"></i> Quick View 2
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>Test Controls</h3>
+            <button class="test-button" onclick="testRapidClicks()">Test Rapid Clicks</button>
+            <button class="test-button" onclick="checkPanelCount()">Check Panel Count</button>
+            <button class="test-button" onclick="closeAllPanels()">Close All Panels</button>
+            <div id="testStatus"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>Test Instructions</h3>
+            <ol>
+                <li>Click "Quick View 1" - should open one panel</li>
+                <li>Click "Quick View 2" while first is open - should close first and open second</li>
+                <li>Click "Test Rapid Clicks" - should only show one panel despite rapid clicking</li>
+                <li>Click "Check Panel Count" - should always show 0 or 1 panels</li>
+                <li>Test closing with X button, overlay click, and Escape key</li>
+            </ol>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script>
+        function testRapidClicks() {
+            const status = document.getElementById('testStatus');
+            status.innerHTML = '<div class="status">Testing rapid clicks...</div>';
+            
+            // Rapidly click both buttons
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    openQuickView('a7831ad5-5f1e-45e5-a6ec-f9f178f9b498');
+                }, i * 100);
+                setTimeout(() => {
+                    openQuickView('933f7c0e-ab05-4d3d-a173-a8db332dbfb4');
+                }, i * 100 + 50);
+            }
+            
+            setTimeout(() => {
+                checkPanelCount();
+            }, 1000);
+        }
+
+        function checkPanelCount() {
+            const panels = document.querySelectorAll('.quick-view-panel, #quick-view-panel');
+            const overlays = document.querySelectorAll('.quick-view-panel-overlay, #quick-view-overlay');
+            const status = document.getElementById('testStatus');
+            
+            if (panels.length <= 1 && overlays.length <= 1) {
+                status.innerHTML = `<div class="status success">✓ PASS: Found ${panels.length} panel(s) and ${overlays.length} overlay(s) - This is correct!</div>`;
+            } else {
+                status.innerHTML = `<div class="status error">✗ FAIL: Found ${panels.length} panel(s) and ${overlays.length} overlay(s) - This indicates a problem!</div>`;
+            }
+        }
+
+        function closeAllPanels() {
+            closeAllQuickViews();
+            checkPanelCount();
+        }
+
+        // Monitor panel count every 2 seconds
+        setInterval(checkPanelCount, 2000);
+        
+        // Initial check
+        checkPanelCount();
+    </script>
+</body>
+</html>

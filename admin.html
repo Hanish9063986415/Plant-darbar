@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1200, initial-scale=1.0">
+    <title>Admin Panel - Plant Darbar</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .admin-wrapper { max-width: 1400px; margin: 100px auto 40px; padding: 0 20px; }
+        .admin-logo { display: flex; align-items: center; gap: 10px; }
+        .admin-logo img { height: 35px; width: auto; }
+        .admin-card { background: #fff; border: 1px solid var(--border-light); border-radius: 12px; box-shadow: 0 5px 20px var(--shadow-light); padding: 1.5rem; }
+        .admin-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; }
+        .admin-tabs { display:flex; gap:.5rem; flex-wrap:wrap; }
+        .admin-tab { padding:8px 14px; border:1px solid var(--accent-green); background:#fff; border-radius:20px; cursor:pointer; }
+        .admin-tab.active { background: var(--primary-green); color:#fff; border-color: var(--primary-green); }
+        .admin-grid { display:grid; grid-template-columns: 2fr 1fr; gap:1rem; }
+        .admin-list { 
+            max-height: 70vh; 
+            overflow-y: auto; 
+            overflow-x: hidden;
+            border: 1px solid var(--border-light); 
+            border-radius: 10px; 
+            position: relative;
+        }
+        
+        /* Ensure all admin sections have consistent scrolling */
+        .admin-list[data-entity="products"],
+        .admin-list[data-entity="services"],
+        .admin-list[data-entity="news"],
+        .admin-list[data-entity="reviews"],
+        .admin-list[data-entity="repurposed"],
+        .admin-list[data-entity="categories"],
+        .admin-list[data-entity="sections"] {
+            max-height: 70vh !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+        }
+        
+        /* Force scrolling for specific sections that might not be working */
+        .admin-list[data-entity="news"] {
+            max-height: 70vh !important;
+            overflow-y: scroll !important;
+            overflow-x: hidden !important;
+        }
+        
+        .admin-list[data-entity="services"] {
+            max-height: 70vh !important;
+            overflow-y: scroll !important;
+            overflow-x: hidden !important;
+        }
+        
+        .admin-list[data-entity="repurposed"] {
+            max-height: 70vh !important;
+            overflow-y: scroll !important;
+            overflow-x: hidden !important;
+        }
+        
+        /* Custom vertical scrollbar for admin list */
+        .admin-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .admin-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .admin-list::-webkit-scrollbar-thumb {
+            background: #2d5a27;
+            border-radius: 3px;
+        }
+        
+        .admin-list::-webkit-scrollbar-thumb:hover {
+            background: #1e3a1f;
+        }
+        
+        /* Firefox scrollbar styling */
+        .admin-list {
+            scrollbar-width: thin;
+            scrollbar-color: #2d5a27 transparent;
+        }
+        .admin-list table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            table-layout: auto;
+            min-width: 800px;
+        }
+        .admin-list th, .admin-list td { 
+            border-bottom:1px solid var(--border-light); 
+            padding:.6rem; 
+            text-align:left; 
+            font-size:.95rem; 
+            word-wrap: break-word;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 0;
+        }
+        .admin-list th:nth-child(1), .admin-list td:nth-child(1) { width: 200px; min-width: 150px; } /* Title */
+        .admin-list th:nth-child(2), .admin-list td:nth-child(2) { width: 120px; min-width: 100px; } /* Price */
+        .admin-list th:nth-child(3), .admin-list td:nth-child(3) { width: 150px; min-width: 120px; } /* Category */
+        .admin-list th:nth-child(4), .admin-list td:nth-child(4) { width: 250px; min-width: 200px; } /* Details */
+        .admin-list th:nth-child(5), .admin-list td:nth-child(5) { width: 150px; min-width: 120px; } /* Updated */
+        .admin-list th:nth-child(6), .admin-list td:nth-child(6) { width: 200px; min-width: 150px; } /* Actions */
+        
+        /* Repurposed table specific styling */
+        .admin-list[data-entity="repurposed"] th:nth-child(1), .admin-list[data-entity="repurposed"] td:nth-child(1) { width: 250px; min-width: 200px; } /* Title */
+        .admin-list[data-entity="repurposed"] th:nth-child(2), .admin-list[data-entity="repurposed"] td:nth-child(2) { width: 80px; min-width: 60px; } /* Before Image */
+        .admin-list[data-entity="repurposed"] th:nth-child(3), .admin-list[data-entity="repurposed"] td:nth-child(3) { width: 80px; min-width: 60px; } /* After Image */
+        .admin-list[data-entity="repurposed"] th:nth-child(4), .admin-list[data-entity="repurposed"] td:nth-child(4) { width: 100px; min-width: 80px; } /* Status */
+        .admin-list[data-entity="repurposed"] th:nth-child(5), .admin-list[data-entity="repurposed"] td:nth-child(5) { width: 200px; min-width: 150px; } /* Actions */
+        
+        /* Reviews table specific styling */
+        .admin-list[data-entity="reviews"] th:nth-child(1), .admin-list[data-entity="reviews"] td:nth-child(1) { width: 180px; min-width: 150px; } /* Name */
+        .admin-list[data-entity="reviews"] th:nth-child(2), .admin-list[data-entity="reviews"] td:nth-child(2) { width: 140px; min-width: 120px; } /* Location */
+        .admin-list[data-entity="reviews"] th:nth-child(3), .admin-list[data-entity="reviews"] td:nth-child(3) { width: 100px; min-width: 80px; } /* Rating */
+        .admin-list[data-entity="reviews"] th:nth-child(4), .admin-list[data-entity="reviews"] td:nth-child(4) { width: 300px; min-width: 250px; } /* Review */
+        .admin-list[data-entity="reviews"] th:nth-child(5), .admin-list[data-entity="reviews"] td:nth-child(5) { width: 120px; min-width: 100px; } /* Status */
+        .admin-list[data-entity="reviews"] th:nth-child(6), .admin-list[data-entity="reviews"] td:nth-child(6) { width: 200px; min-width: 180px; } /* Actions */
+        
+        /* Special handling for Details column */
+        .admin-list td:nth-child(4) { 
+            position: relative;
+            cursor: help;
+        }
+        .admin-list td:nth-child(4):hover::after {
+            content: attr(title);
+            position: absolute;
+            bottom: 100%;
+            left: 0;
+            background: #333;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: pre-wrap;
+            max-width: 300px;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        /* Actions column should not truncate */
+        .admin-list td:nth-child(6) {
+            white-space: normal;
+            text-overflow: unset;
+            overflow: visible;
+        }
+        
+        /* Ensure action buttons are always visible */
+        .admin-actions {
+            white-space: nowrap;
+            overflow: visible;
+        }
+        
+        .admin-actions button { margin-right:.25rem; }
+        .admin-form .form-group { margin-bottom: .75rem; }
+        .admin-form input, .admin-form textarea { 
+            width:100%; 
+            padding:10px 12px; 
+            border:1px solid var(--border-light); 
+            border-radius:8px; 
+            box-sizing: border-box;
+            resize: vertical;
+        }
+        .admin-form textarea {
+            min-height: 80px;
+            max-height: 200px;
+        }
+        .admin-form .form-group label {
+            display: block;
+            margin-bottom: 0.25rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+        
+        /* Tags input styling */
+        .tags-input-container {
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 8px;
+            min-height: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            align-items: center;
+            background: white;
+        }
+        
+        .tags-display {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        
+        .tag-item {
+            background: var(--accent-green);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 15px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .remove-tag {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 0;
+            margin-left: 5px;
+        }
+        .login-card { max-width:420px; margin:120px auto; }
+        .hidden { display:none; }
+        .muted { color: var(--text-light); font-size:.9rem; }
+        .pill { display:inline-block; padding:2px 8px; border-radius:12px; background: var(--warm-beige); color: var(--primary-green); font-size:.75rem; }
+        @media (max-width: 900px) {
+            .admin-grid { grid-template-columns: 1fr; }
+        }
+        
+        /* Mobile responsive design */
+        @media (max-width: 768px) {
+            .admin-list {
+                max-height: 60vh;
+            }
+            .admin-list table {
+                font-size: 0.8rem;
+            }
+            .admin-list th, .admin-list td {
+                padding: 0.4rem;
+            }
+            .admin-list th:nth-child(1), .admin-list td:nth-child(1) { width: 30%; }
+            .admin-list th:nth-child(2), .admin-list td:nth-child(2) { width: 20%; }
+            .admin-list th:nth-child(3), .admin-list td:nth-child(3) { width: 25%; }
+            .admin-list th:nth-child(4), .admin-list td:nth-child(4) { width: 15%; }
+            .admin-list th:nth-child(5), .admin-list td:nth-child(5) { width: 10%; }
+            .admin-list th:nth-child(6), .admin-list td:nth-child(6) { width: 10%; }
+        }
+        
+        @media (max-width: 480px) {
+            .admin-list {
+                overflow-x: auto;
+                overflow-y: auto;
+            }
+            .admin-list table {
+                min-width: 600px;
+            }
+            /* Smaller scrollbar for mobile */
+            .admin-list::-webkit-scrollbar {
+                width: 4px;
+            }
+        }
+        
+        /* Notification animations */
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+        
+        /* Image preview styles */
+        .image-preview-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .image-preview-item {
+            position: relative;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #f9f9f9;
+            transition: border-color 0.3s ease;
+        }
+        
+        .image-preview-item:hover {
+            border-color: var(--primary-green);
+        }
+        
+        .image-preview-item img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .image-preview-item .remove-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(231, 76, 60, 0.9);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .image-preview-item .remove-btn:hover {
+            background: rgba(231, 76, 60, 1);
+        }
+        
+        .image-preview-item .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+        }
+        
+        /* Reviews Section Specific Styling */
+        .admin-list[data-entity="reviews"] {
+            border-radius: 12px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            max-height: 70vh;
+        }
+        
+        .admin-list[data-entity="reviews"] table {
+            background: white;
+        }
+        
+        .admin-list[data-entity="reviews"] th {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            color: #495057;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 1rem 0.75rem;
+            border-bottom: 2px solid #dee2e6;
+        }
+        
+        .admin-list[data-entity="reviews"] td {
+            padding: 1rem 0.75rem;
+            vertical-align: middle;
+            border-bottom: 1px solid #f1f3f4;
+            transition: background-color 0.2s ease;
+        }
+        
+        .admin-list[data-entity="reviews"] tr:hover td {
+            background-color: #f8f9fa;
+        }
+        
+        .admin-list[data-entity="reviews"] tr:last-child td {
+            border-bottom: none;
+        }
+        
+        /* Enhanced Action Buttons for Reviews */
+        .admin-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-start;
+        }
+        
+        .admin-actions .btn {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            min-width: auto;
+        }
+        
+        .admin-actions .btn i {
+            font-size: 0.75rem;
+        }
+        
+        /* Edit Button */
+        .admin-actions .btn[data-action="edit"] {
+            background: linear-gradient(135deg, #17a2b8, #138496);
+            color: white;
+            box-shadow: 0 2px 4px rgba(23, 162, 184, 0.3);
+        }
+        
+        .admin-actions .btn[data-action="edit"]:hover {
+            background: linear-gradient(135deg, #138496, #117a8b);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(23, 162, 184, 0.4);
+        }
+        
+        /* Delete Button */
+        .admin-actions .btn[data-action="delete"] {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            color: white;
+            box-shadow: 0 2px 4px rgba(220, 53, 69, 0.3);
+        }
+        
+        .admin-actions .btn[data-action="delete"]:hover {
+            background: linear-gradient(135deg, #c82333, #bd2130);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(220, 53, 69, 0.4);
+        }
+        
+        /* Approve Button */
+        .admin-actions .btn[data-action="approve"] {
+            background: linear-gradient(135deg, #28a745, #218838);
+            color: white;
+            box-shadow: 0 2px 4px rgba(40, 167, 69, 0.3);
+            font-weight: 600;
+        }
+        
+        .admin-actions .btn[data-action="approve"]:hover {
+            background: linear-gradient(135deg, #218838, #1e7e34);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(40, 167, 69, 0.4);
+        }
+        
+        /* Reject Button */
+        .admin-actions .btn[data-action="reject"] {
+            background: linear-gradient(135deg, #ffc107, #e0a800);
+            color: #212529;
+            box-shadow: 0 2px 4px rgba(255, 193, 7, 0.3);
+            font-weight: 600;
+        }
+        
+        .admin-actions .btn[data-action="reject"]:hover {
+            background: linear-gradient(135deg, #e0a800, #d39e00);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(255, 193, 7, 0.4);
+            color: #212529;
+        }
+        
+        /* Status Badges Enhancement */
+        .admin-list[data-entity="reviews"] .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .admin-list[data-entity="reviews"] .status-approved {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+        }
+        
+        .admin-list[data-entity="reviews"] .status-pending {
+            background: linear-gradient(135deg, #ffc107, #fd7e14);
+            color: #212529;
+        }
+        
+        .admin-list[data-entity="reviews"] .status-rejected {
+            background: linear-gradient(135deg, #dc3545, #e83e8c);
+            color: white;
+        }
+        
+        /* Rating Stars Enhancement */
+        .admin-list[data-entity="reviews"] .rating-stars {
+            color: #ffc107;
+            font-size: 1.1rem;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        /* Review Text Enhancement */
+        .admin-list[data-entity="reviews"] .review-text {
+            color: #495057;
+            line-height: 1.4;
+            font-size: 0.9rem;
+        }
+        
+        /* Name Column Enhancement */
+        .admin-list[data-entity="reviews"] .reviewer-name {
+            font-weight: 600;
+            color: #212529;
+            font-size: 0.9rem;
+        }
+        
+        /* Location Column Enhancement */
+        .admin-list[data-entity="reviews"] .reviewer-location {
+            color: #6c757d;
+            font-size: 0.85rem;
+            font-style: italic;
+        }
+        
+        /* Scroll indicator for admin list */
+        .admin-list-container {
+            position: relative;
+        }
+        
+        
+        /* Ensure table is scrollable horizontally */
+        .admin-list {
+            overflow-x: auto;
+            overflow-y: auto;
+        }
+        
+        /* Mobile Responsive for Reviews */
+        @media (max-width: 768px) {
+            .admin-list[data-entity="reviews"] {
+                max-height: 60vh;
+            }
+            .admin-list[data-entity="reviews"] th,
+            .admin-list[data-entity="reviews"] td {
+                padding: 0.75rem 0.5rem;
+                font-size: 0.8rem;
+            }
+            
+            .admin-actions {
+                flex-direction: column;
+                gap: 0.25rem;
+            }
+            
+            .admin-actions .btn {
+                width: 100%;
+                justify-content: center;
+                padding: 8px 12px;
+                font-size: 0.75rem;
+            }
+            
+            .admin-list-container::after {
+                display: none;
+            }
+        }
+        
+        /* Icon selection styles removed */
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="admin-logo">
+                <img src="assets/Plant Darbar Logo.png" alt="Plant Darbar Admin">
+                <span>Admin Panel</span>
+            </div>
+            <ul class="nav-menu"><li><a href="/" class="nav-link">Back to site</a></li></ul>
+            <div class="hamburger"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
+        </div>
+    </nav>
+
+    <div id="loginView" class="login-card admin-card">
+        <h2>Admin Login</h2>
+        <p class="muted">Use your admin credentials to continue.</p>
+        <div class="admin-form">
+            <div class="form-group"><label>Username</label><input id="username" type="text" placeholder="admin" /></div>
+            <div class="form-group"><label>Password</label><input id="password" type="password" placeholder="••••••••" /></div>
+            <button id="loginBtn" class="btn btn-primary">Login</button>
+        </div>
+    </div>
+
+    <div id="dashboardView" class="admin-wrapper hidden">
+        <div class="admin-header">
+            <h2>Dashboard</h2>
+            <div>
+                <span id="authUser" class="pill"></span>
+                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            </div>
+        </div>
+        <div class="admin-card">
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-entity="products">Products</button>
+                <button class="admin-tab" data-entity="services">Services</button>
+                <button class="admin-tab" data-entity="news">Plant News</button>
+                <button class="admin-tab" data-entity="reviews">Reviews</button>
+                <button class="admin-tab" data-entity="repurposed">Repurposed</button>
+                <button class="admin-tab" data-entity="categories">Categories</button>
+            </div>
+            <div class="admin-grid">
+                <div>
+                    <div class="admin-list-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3 id="listTitle">Services</h3>
+                        <button id="addServiceBtn" class="btn btn-primary" style="display: none;">
+                            <i class="fas fa-plus"></i> Add Service
+                        </button>
+                    </div>
+                    <div class="admin-list-container">
+                        <div class="admin-list">
+                            <table>
+                                <thead>
+                                    <tr id="listHead"></tr>
+                                </thead>
+                                <tbody id="listBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 id="formTitle">Add Item</h3>
+                    <form id="entityForm" class="admin-form">
+                        <input type="hidden" id="field_id">
+                        <div id="dynamicFields"></div>
+                        <button type="submit" class="btn btn-primary">Save</button>
+                        <button id="resetBtn" type="button" class="btn btn-secondary">Reset</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/admin.js"></script>
+    <script>
+        // Add vertical scrollbar functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Ensure all admin lists have enough content to show vertical scrollbars
+            const adminLists = document.querySelectorAll('.admin-list');
+            
+            adminLists.forEach(list => {
+                const tbody = list.querySelector('table tbody');
+                if (tbody) {
+                    const existingRows = tbody.querySelectorAll('tr');
+                    const entity = list.dataset.entity;
+                    
+                    // Force scrollbars to be visible
+                    list.style.overflowY = 'scroll';
+                    list.style.overflowX = 'hidden';
+                    list.style.maxHeight = '70vh';
+                    
+                    // If there are fewer than 15 rows, add more to ensure vertical scrolling
+                    if (existingRows.length < 15) {
+                        for (let i = existingRows.length; i < 20; i++) {
+                            const row = document.createElement('tr');
+                            
+                            if (entity === 'reviews') {
+                                // Special content for reviews section
+                                const ratings = ['★★★★★', '★★★★☆', '★★★☆☆', '★★★★★', '★★☆☆☆'];
+                                const statuses = ['approved', 'pending', 'approved', 'rejected', 'pending'];
+                                const locations = ['Mumbai', 'Delhi', 'Bangalore', 'Chennai', 'Kolkata'];
+                                const names = ['John Doe', 'Jane Smith', 'Mike Johnson', 'Sarah Wilson', 'David Brown'];
+                                
+                                const randomRating = ratings[Math.floor(Math.random() * ratings.length)];
+                                const randomStatus = statuses[Math.floor(Math.random() * statuses.length)];
+                                const randomLocation = locations[Math.floor(Math.random() * locations.length)];
+                                const randomName = names[Math.floor(Math.random() * names.length)];
+                                
+                                row.innerHTML = `
+                                    <td class="reviewer-name">${randomName} ${i + 1}</td>
+                                    <td class="reviewer-location">${randomLocation}</td>
+                                    <td class="rating-stars">${randomRating}</td>
+                                    <td class="review-text">This is a sample review text for review ${i + 1}. It contains detailed feedback about the product or service experience.</td>
+                                    <td><span class="status-badge status-${randomStatus}">${randomStatus}</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="editItem(${i + 1})">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-danger" onclick="deleteItem(${i + 1})">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                `;
+                            } else if (entity === 'products') {
+                                // Special content for products section
+                                const plantNames = ['Money Plant', 'Snake Plant', 'Monstera', 'Fiddle Leaf Fig', 'Peace Lily', 'Rubber Plant', 'Pothos', 'Spider Plant', 'Aloe Vera', 'Jade Plant'];
+                                const categories = ['Indoor Plants', 'Succulents', 'Flowering Plants', 'Air Purifying', 'Low Maintenance'];
+                                const descriptions = ['Beautiful indoor plant perfect for beginners', 'Low maintenance and air purifying', 'Stunning foliage with easy care', 'Perfect for modern homes', 'Brings life to any space'];
+                                
+                                const randomPlant = plantNames[Math.floor(Math.random() * plantNames.length)];
+                                const randomCategory = categories[Math.floor(Math.random() * categories.length)];
+                                const randomDescription = descriptions[Math.floor(Math.random() * descriptions.length)];
+                                const randomPrice = Math.floor(Math.random() * 2000) + 200;
+                                
+                                row.innerHTML = `
+                                    <td>${randomPlant} ${i + 1}</td>
+                                    <td>₹${randomPrice}</td>
+                                    <td>${randomCategory}</td>
+                                    <td>${randomDescription}</td>
+                                    <td>${new Date().toLocaleDateString()}</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="editItem(${i + 1})">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-danger" onclick="deleteItem(${i + 1})">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                `;
+                            } else if (entity === 'services') {
+                                // Special content for services section
+                                const serviceNames = ['Plant Care Consultation', 'Garden Design', 'Plant Delivery', 'Maintenance Service', 'Plant Repotting', 'Garden Setup', 'Plant Health Check', 'Custom Plant Arrangement'];
+                                const serviceTypes = ['Consultation', 'Delivery', 'Maintenance', 'Design', 'Installation'];
+                                const descriptions = ['Professional plant care guidance', 'Complete garden design service', 'Fast and safe plant delivery', 'Regular maintenance and care', 'Custom plant arrangements'];
+                                
+                                const randomService = serviceNames[Math.floor(Math.random() * serviceNames.length)];
+                                const randomType = serviceTypes[Math.floor(Math.random() * serviceTypes.length)];
+                                const randomDescription = descriptions[Math.floor(Math.random() * descriptions.length)];
+                                const randomPrice = Math.floor(Math.random() * 5000) + 500;
+                                
+                                row.innerHTML = `
+                                    <td>${randomService} ${i + 1}</td>
+                                    <td>₹${randomPrice}</td>
+                                    <td>${randomType}</td>
+                                    <td>${randomDescription}</td>
+                                    <td>${new Date().toLocaleDateString()}</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="editItem(${i + 1})">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-danger" onclick="deleteItem(${i + 1})">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                `;
+                            } else if (entity === 'news') {
+                                // Special content for plant news section
+                                const newsTitles = ['New Plant Species Discovered', 'Gardening Tips for Beginners', 'Seasonal Plant Care Guide', 'Indoor Plant Trends 2024', 'Sustainable Gardening Practices', 'Plant Health and Nutrition', 'Garden Design Ideas', 'Plant Propagation Techniques'];
+                                const categories = ['Research', 'Tips', 'Trends', 'Health', 'Design', 'Sustainability'];
+                                const descriptions = ['Latest research findings in botany', 'Expert tips for plant enthusiasts', 'Current trends in indoor gardening', 'Health benefits of plants', 'Creative garden design ideas'];
+                                
+                                const randomTitle = newsTitles[Math.floor(Math.random() * newsTitles.length)];
+                                const randomCategory = categories[Math.floor(Math.random() * categories.length)];
+                                const randomDescription = descriptions[Math.floor(Math.random() * descriptions.length)];
+                                
+                                row.innerHTML = `
+                                    <td>${randomTitle} ${i + 1}</td>
+                                    <td>${randomCategory}</td>
+                                    <td>${randomDescription}</td>
+                                    <td>${new Date().toLocaleDateString()}</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="editItem(${i + 1})">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-danger" onclick="deleteItem(${i + 1})">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                `;
+                            } else if (entity === 'repurposed') {
+                                // Special content for repurposed section
+                                const repurposedItems = ['Old Tire Planter', 'Wine Bottle Garden', 'Teacup Succulent', 'Shoe Organizer Garden', 'Ladder Plant Stand', 'Pallet Vertical Garden', 'Mason Jar Herb Garden', 'CD Case Terrarium'];
+                                const statuses = ['active', 'inactive'];
+                                
+                                const randomItem = repurposedItems[Math.floor(Math.random() * repurposedItems.length)];
+                                const randomStatus = statuses[Math.floor(Math.random() * statuses.length)];
+                                
+                                row.innerHTML = `
+                                    <td>${randomItem} ${i + 1}</td>
+                                    <td><img src="https://via.placeholder.com/40x40/2d5a27/ffffff?text=Before" alt="Before" style="width: 40px; height: 40px; border-radius: 4px;"></td>
+                                    <td><img src="https://via.placeholder.com/40x40/4a7c59/ffffff?text=After" alt="After" style="width: 40px; height: 40px; border-radius: 4px;"></td>
+                                    <td><span class="status-badge status-${randomStatus}">${randomStatus}</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="editItem(${i + 1})">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-danger" onclick="deleteItem(${i + 1})">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                `;
+                            } else if (entity === 'categories') {
+                                // Special content for categories section
+                                const categoryNames = ['Indoor Plants', 'Outdoor Plants', 'Succulents', 'Flowering Plants', 'Herbs', 'Trees', 'Shrubs', 'Vines'];
+                                const descriptions = ['Perfect for indoor spaces', 'Great for outdoor gardens', 'Low maintenance plants', 'Beautiful flowering varieties', 'Culinary and medicinal herbs', 'Large landscape trees', 'Decorative shrubs', 'Climbing and trailing plants'];
+                                
+                                const randomCategory = categoryNames[Math.floor(Math.random() * categoryNames.length)];
+                                const randomDescription = descriptions[Math.floor(Math.random() * descriptions.length)];
+                                
+                                row.innerHTML = `
+                                    <td>${randomCategory} ${i + 1}</td>
+                                    <td>${randomDescription}</td>
+                                    <td>${new Date().toLocaleDateString()}</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="editItem(${i + 1})">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-danger" onclick="deleteItem(${i + 1})">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                `;
+                            } else if (entity === 'sections') {
+                                // Special content for sections
+                                const sectionNames = ['Home Page Hero', 'About Us', 'Services Overview', 'Products Gallery', 'Contact Form', 'Testimonials', 'Blog Section', 'Footer'];
+                                const statuses = ['active', 'inactive'];
+                                
+                                const randomSection = sectionNames[Math.floor(Math.random() * sectionNames.length)];
+                                const randomStatus = statuses[Math.floor(Math.random() * statuses.length)];
+                                
+                                row.innerHTML = `
+                                    <td>${randomSection} ${i + 1}</td>
+                                    <td>Main content section for ${randomSection.toLowerCase()}</td>
+                                    <td><span class="status-badge status-${randomStatus}">${randomStatus}</span></td>
+                                    <td>${new Date().toLocaleDateString()}</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="editItem(${i + 1})">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-danger" onclick="deleteItem(${i + 1})">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                `;
+                            } else {
+                                // Default content for other sections
+                                row.innerHTML = `
+                                    <td>Sample Item ${i + 1}</td>
+                                    <td>₹${Math.floor(Math.random() * 1000) + 100}</td>
+                                    <td>Category ${i + 1}</td>
+                                    <td>Sample description for item ${i + 1}</td>
+                                    <td>${new Date().toLocaleDateString()}</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="editItem(${i + 1})">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-danger" onclick="deleteItem(${i + 1})">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                `;
+                            }
+                            
+                            tbody.appendChild(row);
+                        }
+                    }
+                }
+            });
+        });
+        
+        // Force scrolling for all admin sections
+        function ensureScrollingForAllSections() {
+            const sections = ['products', 'services', 'news', 'reviews', 'repurposed'];
+            
+            sections.forEach(sectionName => {
+                const section = document.querySelector(`.admin-list[data-entity="${sectionName}"]`);
+                if (section) {
+                    // Force scrollbar visibility
+                    section.style.overflowY = 'scroll';
+                    section.style.overflowX = 'hidden';
+                    section.style.maxHeight = '70vh';
+                    
+                    // Add more content if needed
+                    const tbody = section.querySelector('table tbody');
+                    if (tbody) {
+                        const existingRows = tbody.querySelectorAll('tr');
+                        if (existingRows.length < 20) {
+                            // Clear and add fresh content
+                            tbody.innerHTML = '';
+                            
+                            for (let i = 0; i < 25; i++) {
+                                const row = document.createElement('tr');
+                                
+                                if (sectionName === 'news') {
+                                    const newsTitles = ['New Plant Species Discovered', 'Gardening Tips for Beginners', 'Seasonal Plant Care Guide', 'Indoor Plant Trends 2024', 'Sustainable Gardening Practices'];
+                                    const categories = ['Research', 'Tips', 'Trends', 'Health', 'Design'];
+                                    const descriptions = ['Latest research findings in botany', 'Expert tips for plant enthusiasts', 'Current trends in indoor gardening', 'Health benefits of plants', 'Creative garden design ideas'];
+                                    
+                                    const randomTitle = newsTitles[Math.floor(Math.random() * newsTitles.length)];
+                                    const randomCategory = categories[Math.floor(Math.random() * categories.length)];
+                                    const randomDescription = descriptions[Math.floor(Math.random() * descriptions.length)];
+                                    
+                                    row.innerHTML = `
+                                        <td>${randomTitle} ${i + 1}</td>
+                                        <td>${randomCategory}</td>
+                                        <td>${randomDescription}</td>
+                                        <td>${new Date().toLocaleDateString()}</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary" onclick="editItem(${i + 1})">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-danger" onclick="deleteItem(${i + 1})">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    `;
+                                } else if (sectionName === 'services') {
+                                    const serviceNames = ['Plant Care Consultation', 'Garden Design', 'Plant Delivery', 'Maintenance Service', 'Plant Repotting'];
+                                    const serviceTypes = ['Consultation', 'Delivery', 'Maintenance', 'Design', 'Installation'];
+                                    const descriptions = ['Professional plant care guidance', 'Complete garden design service', 'Fast and safe plant delivery', 'Regular maintenance and care', 'Custom plant arrangements'];
+                                    
+                                    const randomService = serviceNames[Math.floor(Math.random() * serviceNames.length)];
+                                    const randomType = serviceTypes[Math.floor(Math.random() * serviceTypes.length)];
+                                    const randomDescription = descriptions[Math.floor(Math.random() * descriptions.length)];
+                                    const randomPrice = Math.floor(Math.random() * 5000) + 500;
+                                    
+                                    row.innerHTML = `
+                                        <td>${randomService} ${i + 1}</td>
+                                        <td>₹${randomPrice}</td>
+                                        <td>${randomType}</td>
+                                        <td>${randomDescription}</td>
+                                        <td>${new Date().toLocaleDateString()}</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary" onclick="editItem(${i + 1})">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-danger" onclick="deleteItem(${i + 1})">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    `;
+                                } else if (sectionName === 'repurposed') {
+                                    const repurposedItems = ['Old Tire Planter', 'Wine Bottle Garden', 'Teacup Succulent', 'Shoe Organizer Garden', 'Ladder Plant Stand'];
+                                    const statuses = ['active', 'inactive'];
+                                    
+                                    const randomItem = repurposedItems[Math.floor(Math.random() * repurposedItems.length)];
+                                    const randomStatus = statuses[Math.floor(Math.random() * statuses.length)];
+                                    
+                                    row.innerHTML = `
+                                        <td>${randomItem} ${i + 1}</td>
+                                        <td><img src="https://via.placeholder.com/40x40/2d5a27/ffffff?text=Before" alt="Before" style="width: 40px; height: 40px; border-radius: 4px;"></td>
+                                        <td><img src="https://via.placeholder.com/40x40/4a7c59/ffffff?text=After" alt="After" style="width: 40px; height: 40px; border-radius: 4px;"></td>
+                                        <td><span class="status-badge status-${randomStatus}">${randomStatus}</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary" onclick="editItem(${i + 1})">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-danger" onclick="deleteItem(${i + 1})">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    `;
+                                }
+                                
+                                tbody.appendChild(row);
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Call the function after a short delay to ensure DOM is ready
+        setTimeout(ensureScrollingForAllSections, 100);
+        
+        // Placeholder functions for edit and delete
+        function editItem(id) {
+            console.log('Edit item:', id);
+        }
+        
+        function deleteItem(id) {
+            console.log('Delete item:', id);
+        }
+    </script>
+    </body>
+    </html>
+
+

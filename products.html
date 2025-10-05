@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Plant Darbar</title>
+    <link rel="icon" type="image/png" href="assets/fevicon.png">
+    <link rel="shortcut icon" type="image/png" href="assets/fevicon.png">
+    <link rel="apple-touch-icon" href="assets/fevicon.png">
+    <link rel="stylesheet" href="styles/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="assets/Plant Darbar Logo.png" alt="Plant Darbar" class="logo-image">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li class="dropdown">
+                    <a href="products.html" class="nav-link active">Products <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="products.html">All Products</a>
+                        <a href="products.html?category=bottles">Bottles</a>
+                        <a href="products.html?category=jars">Jars</a>
+                        <a href="repurposed.html">Repurposed</a>
+                    </div>
+                </li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="plant-news.html" class="nav-link">Plant News</a></li>
+                <li><a href="new-arrivals.html" class="nav-link">New Arrivals</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Products</h1>
+            <p>Discover our beautiful collection of plants in upcycled containers</p>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> <i class="fas fa-chevron-right"></i> <span>Products</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search products...">
+                </div>
+                <div class="filter-categories">
+                    <button class="filter-btn active" data-category="all">All Products</button>
+                    <button class="filter-btn" data-category="bottles">Bottles</button>
+                    <button class="filter-btn" data-category="jars">Jars</button>
+                </div>
+                <div class="sort-options">
+                    <select id="sortSelect">
+                        <option value="default">Sort by Default</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="name">Name: A to Z</option>
+                        <option value="popularity">Popularity</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="products-section">
+        <div class="container">
+            <div class="products-grid" id="productsGrid">
+                <!-- Bottles -->
+                <div class="product-card" data-category="bottles" data-price="599" data-name="Monstera Deliciosa">
+                    <div class="product-image">
+                        <i class="fas fa-leaf"></i>
+                        <div class="product-badge">Popular</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Monstera Deliciosa</h3>
+                        <p>Beautiful split-leaf plant in handcrafted ceramic pot</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(24 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">₹599</span>
+                            <span class="original-price">₹799</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary add-to-cart" data-id="1" data-name="Monstera Deliciosa" data-price="599">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="btn btn-outline quick-view" data-id="1">
+                                <i class="fas fa-eye"></i> Quick View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="bottles" data-price="399" data-name="Snake Plant">
+                    <div class="product-image">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Snake Plant</h3>
+                        <p>Low-maintenance air purifier in recycled glass jar</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>(18 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">₹399</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary add-to-cart" data-id="2" data-name="Snake Plant" data-price="399">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="btn btn-outline quick-view" data-id="2">
+                                <i class="fas fa-eye"></i> Quick View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="bottles" data-price="299" data-name="Peace Lily">
+                    <div class="product-image">
+                        <i class="fas fa-seedling"></i>
+                        <div class="product-badge new">New</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Peace Lily</h3>
+                        <p>Elegant flowering plant in upcycled wine bottle</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(12 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">₹299</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary add-to-cart" data-id="3" data-name="Peace Lily" data-price="299">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="btn btn-outline quick-view" data-id="3">
+                                <i class="fas fa-eye"></i> Quick View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jars -->
+                <div class="product-card" data-category="jars" data-price="449" data-name="Flowering Petunias">
+                    <div class="product-image">
+                        <i class="fas fa-flower"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Flowering Petunias</h3>
+                        <p>Colorful blooms in decorative tin containers</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>(16 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">₹449</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary add-to-cart" data-id="4" data-name="Flowering Petunias" data-price="449">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="btn btn-outline quick-view" data-id="4">
+                                <i class="fas fa-eye"></i> Quick View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="jars" data-price="349" data-name="Marigold Garden">
+                    <div class="product-image">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Marigold Garden</h3>
+                        <p>Bright marigolds in repurposed plastic containers</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(22 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">₹349</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary add-to-cart" data-id="5" data-name="Marigold Garden" data-price="349">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="btn btn-outline quick-view" data-id="5">
+                                <i class="fas fa-eye"></i> Quick View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="jars" data-price="199" data-name="Jade Plant">
+                    <div class="product-image">
+                        <i class="fas fa-gem"></i>
+                        <div class="product-badge">Best Seller</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Jade Plant</h3>
+                        <p>Lucky jade plant in vintage mason jar</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(35 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">₹199</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary add-to-cart" data-id="6" data-name="Jade Plant" data-price="199">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="btn btn-outline quick-view" data-id="6">
+                                <i class="fas fa-eye"></i> Quick View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="jars" data-price="249" data-name="Succulent Trio">
+                    <div class="product-image">
+                        <i class="fas fa-cactus"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Succulent Trio</h3>
+                        <p>Three varieties in upcycled glass bottles</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>(28 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">₹249</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary add-to-cart" data-id="7" data-name="Succulent Trio" data-price="249">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="btn btn-outline quick-view" data-id="7">
+                                <i class="fas fa-eye"></i> Quick View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="bottles" data-price="179" data-name="Basil Garden">
+                    <div class="product-image">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Fresh Basil Garden</h3>
+                        <p>Aromatic basil in recycled yogurt containers</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(31 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">₹179</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary add-to-cart" data-id="8" data-name="Basil Garden" data-price="179">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="btn btn-outline quick-view" data-id="8">
+                                <i class="fas fa-eye"></i> Quick View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="jars" data-price="229" data-name="Herb Collection">
+                    <div class="product-image">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Kitchen Herb Collection</h3>
+                        <p>Mint, coriander, and parsley in glass jars</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>(19 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">₹229</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary add-to-cart" data-id="9" data-name="Herb Collection" data-price="229">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="btn btn-outline quick-view" data-id="9">
+                                <i class="fas fa-eye"></i> Quick View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="bottles" data-price="89" data-name="Glass Bottle Set">
+                    <div class="product-image">
+                        <i class="fas fa-wine-bottle"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Upcycled Glass Bottle Set</h3>
+                        <p>Set of 3 decorated glass bottles for planting</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>(14 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">₹89</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary add-to-cart" data-id="10" data-name="Glass Bottle Set" data-price="89">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="btn btn-outline quick-view" data-id="10">
+                                <i class="fas fa-eye"></i> Quick View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="jars" data-price="129" data-name="Mason Jar Collection">
+                    <div class="product-image">
+                        <i class="fas fa-jar"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Handcrafted Mason Jars</h3>
+                        <p>Decorated mason jars with drainage system</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(26 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">₹129</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary add-to-cart" data-id="11" data-name="Mason Jar Collection" data-price="129">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="btn btn-outline quick-view" data-id="11">
+                                <i class="fas fa-eye"></i> Quick View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load More Button -->
+            <div class="load-more-container">
+                <button class="btn btn-outline load-more-btn">
+                    <i class="fas fa-plus"></i> Load More Products
+                </button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="assets/plant_darbar_footer.png" alt="Plant Darbar" class="footer-logo-image">
+                    </div>
+                    <p>Turning waste into green living. Sustainable plant solutions for modern homes.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/PLANTDARBAR/" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/plant_darbar/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.youtube.com/@PlantDarbar" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="new-arrivals.html">New Arrivals</a></li>
+                        <li><a href="repurposed.html">Repurposed</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="services.html">Organic Nutrients</a></li>
+                        <li><a href="services.html">Care Tips</a></li>
+                        <li><a href="services.html">Gardening Services</a></li>
+                        <li><a href="contact.html">Consultation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> plantdarbar@gmail.com</p>
+                        <p><i class="fas fa-phone"></i> +91 80088 88533</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Hyderabad, India</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Plant Darbar. All rights reserved. Made with <i class="fas fa-heart"></i> for nature.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/main.js"></script>
+    <script src="scripts/services-dynamic.js"></script>
+    <script src="scripts/products.js"></script>
+</body>
+</html>

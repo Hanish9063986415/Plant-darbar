@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1200, initial-scale=1.0">
+    <title>Test Quick View - Plant Darbar</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div style="padding: 20px; max-width: 800px; margin: 0 auto;">
+        <h1>Test Quick View with Dynamic Product Details</h1>
+        <p>This page tests the Quick View functionality with dynamic product details from the admin panel.</p>
+        
+        <div class="product-card" data-id="a7831ad5-5f1e-45e5-a6ec-f9f178f9b498" data-category="indoor___balcony_plants" data-price="999" data-name="Money plant with Spiderman theme in sauce bottle">
+            <div class="product-image">
+                <i class="fas fa-leaf"></i>
+                <div class="product-badge">Popular</div>
+            </div>
+            <div class="product-info">
+                <h3>Money plant with Spiderman theme in sauce bottle</h3>
+                <p>Beautiful plant in upcycled sauce bottle with Spiderman design</p>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span>(24 reviews)</span>
+                </div>
+                <div class="product-price">
+                    <span class="current-price">₹999</span>
+                </div>
+                <div class="product-actions">
+                    <button class="btn btn-primary add-to-cart" data-id="a7831ad5-5f1e-45e5-a6ec-f9f178f9b498" data-name="Money plant with Spiderman theme in sauce bottle" data-price="999">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                    <button class="btn btn-outline quick-view" data-id="a7831ad5-5f1e-45e5-a6ec-f9f178f9b498">
+                        <i class="fas fa-eye"></i> Quick View
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card" data-id="933f7c0e-ab05-4d3d-a173-a8db332dbfb4" data-category="succulents" data-price="999" data-name="Jade Plant">
+            <div class="product-image">
+                <i class="fas fa-gem"></i>
+                <div class="product-badge">Healthy</div>
+            </div>
+            <div class="product-info">
+                <h3>Jade Plant</h3>
+                <p>Lucky jade plant in handcrafted ceramic pot</p>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span>(35 reviews)</span>
+                </div>
+                <div class="product-price">
+                    <span class="current-price">₹999</span>
+                </div>
+                <div class="product-actions">
+                    <button class="btn btn-primary add-to-cart" data-id="933f7c0e-ab05-4d3d-a173-a8db332dbfb4" data-name="Jade Plant" data-price="999">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                    <button class="btn btn-outline quick-view" data-id="933f7c0e-ab05-4d3d-a173-a8db332dbfb4">
+                        <i class="fas fa-eye"></i> Quick View
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 8px;">
+            <h3>Instructions:</h3>
+            <ol>
+                <li>Click on "Quick View" buttons above to test the functionality</li>
+                <li>The first product should show custom product details from the database</li>
+                <li>The second product should also show custom details</li>
+                <li>If a product doesn't have custom details, it will show default details</li>
+            </ol>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+</body>
+</html>

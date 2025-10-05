@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1200, initial-scale=1.0">
+    <title>Test Quick View Fix - Plant Darbar</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .test-container {
+            padding: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+        .test-button {
+            background: #2d5a27;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #1e3d1a;
+        }
+        .status {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .status.warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Quick View Fix Test</h1>
+        <p>This page tests the Quick View functionality to ensure only one panel opens at a time and closes properly.</p>
+        
+        <div class="test-section">
+            <h3>Test Products</h3>
+            <div class="product-card" data-id="a7831ad5-5f1e-45e5-a6ec-f9f178f9b498" data-category="indoor___balcony_plants" data-price="999" data-name="Money plant with Spiderman theme">
+                <div class="product-image">
+                    <i class="fas fa-leaf"></i>
+                    <div class="product-badge">Popular</div>
+                </div>
+                <div class="product-info">
+                    <h3>Money plant with Spiderman theme</h3>
+                    <p>Beautiful plant in upcycled sauce bottle</p>
+                    <div class="product-price">
+                        <span class="current-price">₹999</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-outline quick-view" data-id="a7831ad5-5f1e-45e5-a6ec-f9f178f9b498">
+                            <i class="fas fa-eye"></i> Quick View
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="933f7c0e-ab05-4d3d-a173-a8db332dbfb4" data-category="succulents" data-price="999" data-name="Jade Plant">
+                <div class="product-image">
+                    <i class="fas fa-gem"></i>
+                    <div class="product-badge">Healthy</div>
+                </div>
+                <div class="product-info">
+                    <h3>Jade Plant</h3>
+                    <p>Lucky jade plant in handcrafted ceramic pot</p>
+                    <div class="product-price">
+                        <span class="current-price">₹999</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-outline quick-view" data-id="933f7c0e-ab05-4d3d-a173-a8db332dbfb4">
+                            <i class="fas fa-eye"></i> Quick View
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>Test Controls</h3>
+            <button class="test-button" onclick="testMultipleQuickViews()">Test Multiple Quick Views</button>
+            <button class="test-button" onclick="testEscapeKey()">Test Escape Key</button>
+            <button class="test-button" onclick="testOverlayClick()">Test Overlay Click</button>
+            <button class="test-button" onclick="testAddToCartInQuickView()">Test Add to Cart in Quick View</button>
+            <button class="test-button" onclick="testImageClickToExpand()">Test Image Click to Expand</button>
+            <button class="test-button" onclick="testProductTags()">Test Product Tags</button>
+            <button class="test-button" onclick="checkForMultiplePanels()">Check for Multiple Panels</button>
+            <div id="testStatus"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>Test Instructions</h3>
+            <ol>
+                <li>Click "Test Multiple Quick Views" to rapidly open multiple Quick Views</li>
+                <li>Click "Test Add to Cart in Quick View" to verify Add to Cart functionality works in Quick View</li>
+                <li>Click "Test Image Click to Expand" to verify image click functionality works in Quick View</li>
+                <li>Click "Test Product Tags" to verify that product tags are displayed on product cards</li>
+                <li>Click "Check for Multiple Panels" to verify only one panel exists</li>
+                <li>Open a Quick View and test closing with:
+                    <ul>
+                        <li>Close button (X)</li>
+                        <li>Clicking on the overlay</li>
+                        <li>Pressing Escape key</li>
+                    </ul>
+                </li>
+                <li>Verify that only one panel is visible at any time</li>
+                <li>Verify that closing works properly without leaving extra tabs</li>
+                <li>Verify that Add to Cart button in Quick View works and adds items to cart</li>
+                <li>Verify that clicking on the product image in Quick View opens the full-size image lightbox</li>
+                <li>Verify that images display without cropping and maintain proper aspect ratio</li>
+                <li>Verify that product tags are displayed side-by-side on product cards (both on home page and products page)</li>
+                <li>Verify that tags do not overlap and are properly spaced horizontally</li>
+                <li>Verify that tags have consistent styling with dark green background and white text</li>
+            </ol>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script>
+        function testMultipleQuickViews() {
+            const status = document.getElementById('testStatus');
+            status.innerHTML = '<div class="status">Testing multiple Quick Views...</div>';
+            
+            // Open multiple quick views rapidly
+            setTimeout(() => openQuickView('a7831ad5-5f1e-45e5-a6ec-f9f178f9b498'), 100);
+            setTimeout(() => openQuickView('933f7c0e-ab05-4d3d-a173-a8db332dbfb4'), 200);
+            setTimeout(() => openQuickView('a7831ad5-5f1e-45e5-a6ec-f9f178f9b498'), 300);
+            
+            setTimeout(() => {
+                checkForMultiplePanels();
+            }, 1000);
+        }
+
+        function testEscapeKey() {
+            const status = document.getElementById('testStatus');
+            status.innerHTML = '<div class="status">Testing Escape key - open a Quick View and press Escape</div>';
+        }
+
+        function testOverlayClick() {
+            const status = document.getElementById('testStatus');
+            status.innerHTML = '<div class="status">Testing overlay click - open a Quick View and click outside the panel</div>';
+        }
+
+        function testAddToCartInQuickView() {
+            const status = document.getElementById('testStatus');
+            status.innerHTML = '<div class="status">Testing Add to Cart in Quick View - open a Quick View and click Add to Cart button</div>';
+            
+            // Open a Quick View first
+            setTimeout(() => {
+                openQuickView('a7831ad5-5f1e-45e5-a6ec-f9f178f9b498');
+                
+                // After a short delay, check if the Add to Cart button exists and has the right attributes
+                setTimeout(() => {
+                    const addToCartBtn = document.querySelector('.quick-view-panel .add-to-cart');
+                    if (addToCartBtn) {
+                        const productId = addToCartBtn.getAttribute('data-id');
+                        const productName = addToCartBtn.getAttribute('data-name');
+                        const productPrice = addToCartBtn.getAttribute('data-price');
+                        
+                        if (productId && productName && productPrice) {
+                            status.innerHTML = `<div class="status success">✓ PASS: Add to Cart button has correct attributes - ID: ${productId}, Name: ${productName}, Price: ${productPrice}</div>`;
+                        } else {
+                            status.innerHTML = `<div class="status error">✗ FAIL: Add to Cart button missing required attributes</div>`;
+                        }
+                    } else {
+                        status.innerHTML = `<div class="status error">✗ FAIL: Add to Cart button not found in Quick View panel</div>`;
+                    }
+                }, 500);
+            }, 100);
+        }
+
+        function testImageClickToExpand() {
+            const status = document.getElementById('testStatus');
+            status.innerHTML = '<div class="status">Testing Image Click to Expand - open a Quick View and click on the product image</div>';
+            
+            // Open a Quick View first
+            setTimeout(() => {
+                openQuickView('a7831ad5-5f1e-45e5-a6ec-f9f178f9b498');
+                
+                // After a short delay, check if the image is clickable
+                setTimeout(() => {
+                    const panelImage = document.querySelector('.quick-view-panel .panel-image');
+                    const panelImg = panelImage ? panelImage.querySelector('img') : null;
+                    
+                    if (panelImage && panelImg) {
+                        const hasClickHandler = panelImage.onclick !== null || panelImage.getAttribute('onclick') !== null;
+                        const hasCursorPointer = panelImage.style.cursor === 'pointer' || getComputedStyle(panelImage).cursor === 'pointer';
+                        const hasTitle = panelImage.title !== '';
+                        
+                        if (hasCursorPointer && hasTitle) {
+                            status.innerHTML = `<div class="status success">✓ PASS: Image is clickable - cursor: pointer, title: "${panelImage.title}"</div>`;
+                        } else {
+                            status.innerHTML = `<div class="status error">✗ FAIL: Image click functionality not properly set up</div>`;
+                        }
+                    } else {
+                        status.innerHTML = `<div class="status error">✗ FAIL: Image not found in Quick View panel</div>`;
+                    }
+                }, 500);
+            }, 100);
+        }
+
+        function testProductTags() {
+            const status = document.getElementById('testStatus');
+            status.innerHTML = '<div class="status">Testing Product Tags - checking single tag display and visibility</div>';
+            
+            // Check if product cards have tags
+            const productCards = document.querySelectorAll('.product-card');
+            const featuredCards = document.querySelectorAll('#featuredGrid .product-card');
+            let tagsFound = 0;
+            let totalCards = productCards.length;
+            let featuredTagsFound = 0;
+            let singleTagsFound = 0;
+            let multipleTagsFound = 0;
+            
+            productCards.forEach(card => {
+                const productImage = card.querySelector('.product-image');
+                const productTags = productImage ? productImage.querySelector('.product-tags') : null;
+                if (productTags) {
+                    tagsFound++;
+                    
+                    // Check if this is a featured product
+                    if (card.closest('#featuredGrid')) {
+                        featuredTagsFound++;
+                        
+                        // Check for single tag on featured products
+                        const tags = productTags.querySelectorAll('.tag');
+                        if (tags.length === 1) {
+                            singleTagsFound++;
+                        } else if (tags.length > 1) {
+                            multipleTagsFound++;
+                        }
+                    }
+                }
+            });
+            
+            if (totalCards > 0) {
+                const percentage = Math.round((tagsFound / totalCards) * 100);
+                const featuredPercentage = featuredCards.length > 0 ? Math.round((featuredTagsFound / featuredCards.length) * 100) : 0;
+                const singleTagPercentage = featuredCards.length > 0 ? Math.round((singleTagsFound / featuredCards.length) * 100) : 0;
+                
+                if (tagsFound > 0) {
+                    if (multipleTagsFound === 0 && singleTagsFound > 0) {
+                        status.innerHTML = `<div class="status success">✓ PASS: Found tags on ${tagsFound}/${totalCards} product cards (${percentage}%) - Featured: ${featuredTagsFound}/${featuredCards.length} (${featuredPercentage}%) - Single tags: ${singleTagsFound}/${featuredCards.length} (${singleTagPercentage}%) - Perfect single tag display!</div>`;
+                    } else if (multipleTagsFound > 0) {
+                        status.innerHTML = `<div class="status warning">⚠ WARNING: Found tags on ${tagsFound}/${totalCards} product cards (${percentage}%) - Featured: ${featuredTagsFound}/${featuredCards.length} (${featuredPercentage}%) - Single tags: ${singleTagsFound}/${featuredCards.length} (${singleTagPercentage}%) - ${multipleTagsFound} featured products have multiple tags</div>`;
+                    } else {
+                        status.innerHTML = `<div class="status warning">⚠ WARNING: Found tags on ${tagsFound}/${totalCards} product cards (${percentage}%) - Featured: ${featuredTagsFound}/${featuredCards.length} (${featuredPercentage}%) - Single tags: ${singleTagsFound}/${featuredCards.length} (${singleTagPercentage}%) - No single tags detected on featured products</div>`;
+                    }
+                } else {
+                    status.innerHTML = `<div class="status error">✗ FAIL: No product tags found on any of the ${totalCards} product cards</div>`;
+                }
+            } else {
+                status.innerHTML = `<div class="status error">✗ FAIL: No product cards found to test</div>`;
+            }
+        }
+
+        function checkForMultiplePanels() {
+            const panels = document.querySelectorAll('.quick-view-panel');
+            const overlays = document.querySelectorAll('.quick-view-panel-overlay');
+            const status = document.getElementById('testStatus');
+            
+            if (panels.length <= 1 && overlays.length <= 1) {
+                status.innerHTML = `<div class="status success">✓ PASS: Found ${panels.length} panel(s) and ${overlays.length} overlay(s) - This is correct!</div>`;
+            } else {
+                status.innerHTML = `<div class="status error">✗ FAIL: Found ${panels.length} panel(s) and ${overlays.length} overlay(s) - This indicates a problem!</div>`;
+            }
+        }
+
+        // Monitor for panel changes
+        setInterval(checkForMultiplePanels, 2000);
+    </script>
+</body>
+</html>

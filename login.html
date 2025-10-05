@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1200, initial-scale=1.0">
+    <title>Sign In - Plant Darbar</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="scripts/auth.js" defer></script>
+    <script src="scripts/main.js" defer></script>
+    <script src="scripts/services-dynamic.js" defer></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="assets/Plant Darbar Logo.png" alt="Plant Darbar" class="logo-image">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li class="dropdown">
+                    <a href="products.html" class="nav-link">Products <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="products.html">All Products</a>
+                        <a href="products.html?category=bottles">Bottles</a>
+                        <a href="products.html?category=jars">Jars</a>
+                        <a href="repurposed.html">Repurposed</a>
+                    </div>
+                </li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="plant-news.html" class="nav-link">Plant News</a></li>
+                <li><a href="new-arrivals.html" class="nav-link">New Arrivals</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Sign In</h1>
+            <p>Sign in to access your cart and personalize your experience</p>
+            <div class="breadcrumb"><a href="index.html">Home</a> <i class="fas fa-chevron-right"></i> <span>Sign In</span></div>
+        </div>
+    </section>
+
+    <section class="auth-section">
+        <div class="container">
+            <div class="auth-card">
+                <div class="auth-illustration">
+                    <img src="assets/sign_logo.png" alt="Plant Darbar Sign In" class="signin-logo">
+                </div>
+                <div class="auth-content">
+                    <h2>Welcome back</h2>
+                    <p class="muted">Use your Google account to continue</p>
+                    <div id="g_id_onload"
+                         data-client_id="YOUR_GOOGLE_CLIENT_ID"
+                         data-context="signin"
+                         data-ux_mode="popup"
+                         data-callback="PDAuth.handleGoogleCredentialResponse"
+                         data-auto_prompt="false">
+                    </div>
+                    <div class="g_id_signin"
+                         data-type="standard"
+                         data-shape="pill"
+                         data-theme="outline"
+                         data-text="signin_with"
+                         data-size="large"
+                         data-logo_alignment="left">
+                    </div>
+                    <div class="auth-help muted" style="margin-top:1rem">
+                        <p>By continuing, you agree to our terms and privacy policy.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .auth-section { padding: 3rem 0; }
+        .auth-card { background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(45,90,39,0.12);display:flex;gap:2rem;align-items:center;justify-content:space-between;padding:2rem; }
+        .auth-illustration { width:40%;display:flex;align-items:center;justify-content:center; }
+        .signin-logo { 
+            max-width: 100%; 
+            height: auto; 
+            max-height: 300px; 
+            object-fit: contain; 
+            filter: drop-shadow(0 4px 8px rgba(45,90,39,0.15));
+        }
+        .auth-content { width:60%; }
+        .auth-content h2 { margin:0 0 .5rem 0 }
+        @media (max-width: 768px){
+            .auth-card{ flex-direction:column; padding:1.5rem }
+            .auth-illustration, .auth-content{ width:100% }
+            .signin-logo { max-height: 200px; }
+        }
+        @media (max-width: 480px){
+            .signin-logo { max-height: 150px; }
+        }
+    </style>
+
+</body>
+</html>
+
+

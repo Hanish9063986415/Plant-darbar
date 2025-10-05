@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1200, initial-scale=1.0">
+    <title>Pagination Test</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Plant News - Pagination Test</h1>
+        <div class="articles-container" id="articlesContainer">
+            <!-- Articles will be loaded here -->
+        </div>
+        <div class="load-more-container" id="loadMoreContainer" style="display: none;">
+            <!-- Pagination will be loaded here -->
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script>
+        // Test pagination with 9 articles (3 pages)
+        const articlesContainer = document.getElementById('articlesContainer');
+        const loadMoreContainer = document.getElementById('loadMoreContainer');
+        
+        let currentPage = 1;
+        const articlesPerPage = 3;
+        let allArticles = [];
+        let filteredArticles = [];
+        let totalPages = 1;
+
+        // Sample articles for testing
+        allArticles = [
+            {
+                id: 1,
+                title: "Winter Plant Care Essentials",
+                content: "Learn the essential techniques for keeping your indoor plants healthy during winter months. This comprehensive guide covers watering schedules, humidity management, and lighting requirements.",
+                image: "/uploads/winter-care.jpg",
+                category: "care-tips",
+                date: "March 15, 2024"
+            },
+            {
+                id: 2,
+                title: "2024 Indoor Garden Design Trends",
+                content: "Discover the latest trends in indoor gardening for 2024. From vertical gardens to sustainable plant arrangements, learn how to create stunning displays in your home.",
+                image: "/uploads/design-trends.jpg",
+                category: "trends",
+                date: "March 10, 2024"
+            },
+            {
+                id: 3,
+                title: "Upcycling Containers for Plants",
+                content: "Transform everyday waste into beautiful planters with these creative upcycling ideas. Learn step-by-step guides for creating unique plant containers from recycled materials.",
+                image: "/uploads/upcycling.jpg",
+                category: "sustainability",
+                date: "March 8, 2024"
+            },
+            {
+                id: 4,
+                title: "Natural Pest Control Methods",
+                content: "Keep your plants healthy without harmful chemicals using these natural pest control methods. Learn about beneficial insects and eco-friendly solutions for common plant problems.",
+                image: "/uploads/pest-control.jpg",
+                category: "care-tips",
+                date: "March 5, 2024"
+            },
+            {
+                id: 5,
+                title: "Spring Balcony Garden Guide",
+                content: "Get your balcony garden ready for spring with this comprehensive planting guide. Learn about seasonal plant recommendations and space optimization techniques.",
+                image: "/uploads/balcony-garden.jpg",
+                category: "seasonal",
+                date: "March 3, 2024"
+            },
+            {
+                id: 6,
+                title: "DIY Self-Watering System",
+                content: "Create an efficient self-watering system for your plants using simple materials. Perfect for busy plant parents or those who travel frequently.",
+                image: "/uploads/self-watering.jpg",
+                category: "diy",
+                date: "March 1, 2024"
+            },
+            {
+                id: 7,
+                title: "Plant Nutrition Fundamentals",
+                content: "Learn the fundamentals of plant nutrition and how to choose the right fertilizers. Understanding NPK ratios and micronutrients for healthy plant growth.",
+                image: "/uploads/plant-nutrition.jpg",
+                category: "care-tips",
+                date: "February 28, 2024"
+            },
+            {
+                id: 8,
+                title: "Mini Greenhouse at Home",
+                content: "Transform a small space into a mini greenhouse for year-round plant growing. Learn about humidity control and temperature management for indoor greenhouses.",
+                image: "/uploads/mini-greenhouse.jpg",
+                category: "diy",
+                date: "February 25, 2024"
+            },
+            {
+                id: 9,
+                title: "Plant Communication Science",
+                content: "Discover the fascinating world of plant communication and how plants interact with their environment. Recent research reveals complex plant relationships and interactions.",
+                image: "/uploads/plant-communication.jpg",
+                category: "trends",
+                date: "February 22, 2024"
+            }
+        ];
+        
+        filteredArticles = [...allArticles];
+        
+        // Render articles function
+        function renderArticles() {
+            totalPages = Math.ceil(filteredArticles.length / articlesPerPage);
+            const startIndex = (currentPage - 1) * articlesPerPage;
+            const endIndex = startIndex + articlesPerPage;
+            const articlesToShow = filteredArticles.slice(startIndex, endIndex);
+            
+            articlesContainer.innerHTML = articlesToShow.map(article => `
+                <article class="news-article" data-category="${article.category}" data-id="${article.id}">
+                    <div class="article-header">
+                        <div class="article-image">
+                            ${article.image ? 
+                                `<img src="${article.image}" alt="${article.title}" loading="lazy" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'article-image-placeholder\'><i class=\'fas fa-leaf\'></i></div>';" />` :
+                                `<div class="article-image-placeholder"><i class="fas fa-leaf"></i></div>`
+                            }
+                            <div class="article-category-badge">${article.category}</div>
+                        </div>
+                    </div>
+                    <div class="article-body">
+                        <h2 class="article-title">${article.title}</h2>
+                        <div class="article-content">
+                            <p>${article.content}</p>
+                        </div>
+                        <div class="article-meta">
+                            <span class="article-date">
+                                <i class="fas fa-calendar-alt"></i>
+                                ${article.date}
+                            </span>
+                            <span class="article-read-time">
+                                <i class="fas fa-clock"></i>
+                                ${Math.ceil(article.content.length / 200)} min read
+                            </span>
+                        </div>
+                        <div class="article-actions">
+                            <button class="btn btn-primary read-full-article" data-id="${article.id}">
+                                <i class="fas fa-book-open"></i> Read Full Article
+                            </button>
+                            <button class="btn btn-outline share-article" data-id="${article.id}">
+                                <i class="fas fa-share-alt"></i> Share
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+            
+            renderPagination();
+        }
+        
+        // Render pagination function
+        function renderPagination() {
+            if (totalPages <= 1) {
+                loadMoreContainer.style.display = 'none';
+                return;
+            }
+
+            loadMoreContainer.innerHTML = `
+                <div class="pagination-container">
+                    <div class="pagination-info">
+                        <span>Page ${currentPage} of ${totalPages}</span>
+                        <span>Showing ${((currentPage - 1) * articlesPerPage) + 1}-${Math.min(currentPage * articlesPerPage, filteredArticles.length)} of ${filteredArticles.length} articles</span>
+                    </div>
+                    <div class="pagination-controls">
+                        <button class="btn btn-outline pagination-btn" id="prevPage" ${currentPage === 1 ? 'disabled' : ''}>
+                            <i class="fas fa-chevron-left"></i> Previous
+                        </button>
+                        <div class="pagination-numbers">
+                            ${Array.from({length: totalPages}, (_, i) => i + 1).map(page => `
+                                <button class="pagination-number ${page === currentPage ? 'active' : ''}" data-page="${page}">
+                                    ${page}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <button class="btn btn-outline pagination-btn" id="nextPage" ${currentPage === totalPages ? 'disabled' : ''}>
+                            Next <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            loadMoreContainer.style.display = 'block';
+            addPaginationEventListeners();
+        }
+        
+        // Add pagination event listeners
+        function addPaginationEventListeners() {
+            const prevBtn = document.getElementById('prevPage');
+            if (prevBtn) {
+                prevBtn.addEventListener('click', () => {
+                    if (currentPage > 1) {
+                        currentPage--;
+                        renderArticles();
+                    }
+                });
+            }
+
+            const nextBtn = document.getElementById('nextPage');
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => {
+                    if (currentPage < totalPages) {
+                        currentPage++;
+                        renderArticles();
+                    }
+                });
+            }
+
+            document.querySelectorAll('.pagination-number').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const page = parseInt(btn.getAttribute('data-page'));
+                    if (page !== currentPage) {
+                        currentPage = page;
+                        renderArticles();
+                    }
+                });
+            });
+        }
+        
+        // Initialize
+        renderArticles();
+        console.log('Pagination test loaded with 9 articles across 3 pages');
+    </script>
+</body>
+</html>

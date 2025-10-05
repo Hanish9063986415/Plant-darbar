@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant News - Plant Darbar</title>
+    <link rel="icon" type="image/png" href="assets/fevicon.png">
+    <link rel="shortcut icon" type="image/png" href="assets/fevicon.png">
+    <link rel="apple-touch-icon" href="assets/fevicon.png">
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/plant-news-intro.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="plant-news-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="assets/Plant Darbar Logo.png" alt="Plant Darbar" class="logo-image">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li class="dropdown">
+                    <a href="products.html" class="nav-link">Products <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="products.html">All Products</a>
+                        <a href="products.html?category=bottles">Bottles</a>
+                        <a href="products.html?category=jars">Jars</a>
+                        <a href="repurposed.html">Repurposed</a>
+                    </div>
+                </li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="plant-news.html" class="nav-link active">Plant News</a></li>
+                <li><a href="new-arrivals.html" class="nav-link">New Arrivals</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Plant News & Care Tips</h1>
+            <p>Stay updated with the latest in plant care, gardening trends, and sustainability tips</p>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> <i class="fas fa-chevron-right"></i> <span>Plant News</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Introduction -->
+    <section class="news-intro">
+        <div class="container">
+            <div class="intro-content">
+                <div class="intro-text">
+                    <h2>Discover the World of Plant Care</h2>
+                    <p>Explore our collection of expert articles, tips, and insights to help you become a better plant parent. From basic care techniques to advanced gardening strategies, we've got everything you need to keep your plants thriving.</p>
+                </div>
+                <div class="intro-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Expert Articles</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1000+</div>
+                        <div class="stat-label">Happy Readers</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Plant Support</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Articles Section -->
+    <section class="articles-section">
+        <div class="container">
+            <div class="articles-container" id="articlesContainer">
+                <!-- Articles will be dynamically loaded here -->
+                <div class="articles-loading">
+                    <div class="loading-spinner">
+                        <i class="fas fa-leaf fa-spin"></i>
+                        <p>Loading articles...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load More Button -->
+            <div class="load-more-container" id="loadMoreContainer" style="display: none;">
+                <button class="btn btn-outline load-more-articles" id="loadMoreBtn">
+                    <i class="fas fa-plus"></i> Load More Articles
+                </button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="assets/plant_darbar_footer.png" alt="Plant Darbar" class="footer-logo-image">
+                    </div>
+                    <p>Turning waste into green living. Sustainable plant solutions for modern homes.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/PLANTDARBAR/" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/plant_darbar/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.youtube.com/@PlantDarbar" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="new-arrivals.html">New Arrivals</a></li>
+                        <li><a href="repurposed.html">Repurposed</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="services.html">Organic Nutrients</a></li>
+                        <li><a href="services.html">Care Tips</a></li>
+                        <li><a href="services.html">Gardening Services</a></li>
+                        <li><a href="contact.html">Consultation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> plantdarbar@gmail.com</p>
+                        <p><i class="fas fa-phone"></i> +91 80088 88533</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Hyderabad, India</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Plant Darbar. All rights reserved. Made with <i class="fas fa-heart"></i> for nature.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/main.js"></script>
+    <script src="scripts/services-dynamic.js"></script>
+    <script src="scripts/blog.js"></script>
+</body>
+</html>

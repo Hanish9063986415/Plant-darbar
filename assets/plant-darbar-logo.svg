@@ -1,0 +1,39 @@
+<svg width="180" height="70" viewBox="0 0 180 70" xmlns="http://www.w3.org/2000/svg">
+  <!-- Tree with hand trunk -->
+  <g id="tree">
+    <!-- Hand trunk - stylized hand forming tree trunk -->
+    <g id="hand-trunk">
+      <!-- Main hand shape -->
+      <path d="M90 55 L85 45 L80 40 L75 35 L70 30 L75 25 L80 20 L85 15 L90 10 L95 15 L100 20 L105 25 L110 30 L105 35 L100 40 L95 45 Z" 
+            fill="#8B4513" stroke="#654321" stroke-width="0.5"/>
+      <!-- Hand highlights for 3D effect -->
+      <path d="M90 55 L85 45 L80 40 L75 35 L70 30 L75 25 L80 20 L85 15 L90 10" 
+            fill="#A0522D" opacity="0.4"/>
+      <!-- Fingers detail -->
+      <path d="M85 45 L80 40 L75 35" fill="#654321" stroke-width="0.3"/>
+      <path d="M95 45 L100 40 L105 35" fill="#654321" stroke-width="0.3"/>
+    </g>
+    
+    <!-- Canopy circles - overlapping translucent circles -->
+    <g id="canopy">
+      <!-- Large yellow-green circle (main canopy) -->
+      <circle cx="85" cy="20" r="16" fill="#9ACD32" opacity="0.6"/>
+      <!-- Medium green circle (left side) -->
+      <circle cx="78" cy="28" r="10" fill="#90EE90" opacity="0.7"/>
+      <!-- Small green circle (right side) -->
+      <circle cx="92" cy="28" r="10" fill="#90EE90" opacity="0.7"/>
+      <!-- Additional small circle for depth -->
+      <circle cx="88" cy="32" r="6" fill="#98FB98" opacity="0.5"/>
+    </g>
+  </g>
+  
+  <!-- Brand name -->
+  <text x="90" y="50" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#2d5a27">
+    Plant Darbar™
+  </text>
+  
+  <!-- Tagline -->
+  <text x="90" y="62" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#666">
+    Uniting nature to your space
+  </text>
+</svg>

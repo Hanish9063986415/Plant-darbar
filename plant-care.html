@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Care Services - Plant Darbar</title>
+    <link rel="icon" type="image/png" href="assets/fevicon.png">
+    <link rel="shortcut icon" type="image/png" href="assets/fevicon.png">
+    <link rel="apple-touch-icon" href="assets/fevicon.png">
+    <link rel="stylesheet" href="styles/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="assets/Plant Darbar Logo.png" alt="Plant Darbar" class="logo-image">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li class="dropdown">
+                    <a href="products.html" class="nav-link">Products <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="products.html">All Products</a>
+                        <a href="products.html?category=bottles">Bottles</a>
+                        <a href="products.html?category=jars">Jars</a>
+                        <a href="repurposed.html">Repurposed</a>
+                    </div>
+                </li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="plant-news.html" class="nav-link">Plant News</a></li>
+                <li><a href="new-arrivals.html" class="nav-link">New Arrivals</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header plant-care-header">
+        <div class="container">
+            <div class="header-content">
+                <h1>Expert Plant Care Services</h1>
+                <p>Keep your plants healthy and thriving with our professional care solutions</p>
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a> <i class="fas fa-chevron-right"></i> 
+                    <a href="services.html">Services</a> <i class="fas fa-chevron-right"></i> 
+                    <span>Plant Care</span>
+                </div>
+            </div>
+        </div>
+        <div class="header-background">
+            <div class="floating-elements">
+                <i class="fas fa-spa"></i>
+                <i class="fas fa-seedling"></i>
+                <i class="fas fa-leaf"></i>
+                <i class="fas fa-tint"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Overview -->
+    <section class="services-overview">
+        <div class="container">
+            <div class="section-header">
+                <h2>Comprehensive Plant Care Solutions</h2>
+                <p>From indoor houseplants to outdoor gardens, we provide specialized care to ensure your plants flourish in any environment.</p>
+            </div>
+            
+            <div class="services-grid" id="servicesGrid">
+                <!-- Dynamic content will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Care Tips Section -->
+    <section class="care-tips">
+        <div class="container">
+            <div class="section-header">
+                <h2>Essential Plant Care Tips</h2>
+                <p>Learn the fundamentals of plant care with our expert guidance and proven techniques.</p>
+            </div>
+            
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h3>Watering Wisdom</h3>
+                    <p>Learn the right way to water your plants. Most plants prefer deep, infrequent watering rather than frequent light sprinkles.</p>
+                    <ul>
+                        <li>Check soil moisture before watering</li>
+                        <li>Water at the base of the plant</li>
+                        <li>Use room temperature water</li>
+                        <li>Ensure proper drainage</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <h3>Light Requirements</h3>
+                    <p>Understanding your plant's light needs is crucial for healthy growth. Different plants have different light requirements.</p>
+                    <ul>
+                        <li>Bright indirect light for most houseplants</li>
+                        <li>Direct sunlight for succulents</li>
+                        <li>Low light for shade-loving plants</li>
+                        <li>Rotate plants for even growth</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-thermometer-half"></i>
+                    </div>
+                    <h3>Temperature & Humidity</h3>
+                    <p>Maintaining the right temperature and humidity levels helps plants thrive in your home environment.</p>
+                    <ul>
+                        <li>Most plants prefer 65-75°F</li>
+                        <li>Increase humidity with pebble trays</li>
+                        <li>Avoid drafts and heating vents</li>
+                        <li>Group plants for humidity</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <h3>Pruning & Maintenance</h3>
+                    <p>Regular pruning keeps plants healthy and encourages new growth. Learn when and how to prune different plant types.</p>
+                    <ul>
+                        <li>Remove dead or yellow leaves</li>
+                        <li>Prune for shape and size</li>
+                        <li>Clean tools between plants</li>
+                        <li>Prune during growing season</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plant Care Packages -->
+    <section class="care-packages">
+        <div class="container">
+            <div class="section-header">
+                <h2>Plant Care Packages</h2>
+                <p>Choose the perfect care package for your plants and lifestyle needs.</p>
+            </div>
+            
+            <div class="packages-grid">
+                <div class="package-card">
+                    <div class="package-header">
+                        <h3>Basic Care</h3>
+                        <div class="package-price">₹999<span>/month</span></div>
+                    </div>
+                    <div class="package-content">
+                        <ul class="package-features">
+                            <li><i class="fas fa-check"></i> Monthly plant health check</li>
+                            <li><i class="fas fa-check"></i> Watering schedule optimization</li>
+                            <li><i class="fas fa-check"></i> Basic pruning and cleaning</li>
+                            <li><i class="fas fa-check"></i> Email support</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-outline">Choose Plan</a>
+                    </div>
+                </div>
+
+                <div class="package-card featured">
+                    <div class="package-badge">Most Popular</div>
+                    <div class="package-header">
+                        <h3>Premium Care</h3>
+                        <div class="package-price">₹1999<span>/month</span></div>
+                    </div>
+                    <div class="package-content">
+                        <ul class="package-features">
+                            <li><i class="fas fa-check"></i> Bi-weekly plant visits</li>
+                            <li><i class="fas fa-check"></i> Custom fertilization program</li>
+                            <li><i class="fas fa-check"></i> Pest and disease monitoring</li>
+                            <li><i class="fas fa-check"></i> Seasonal plant rotation</li>
+                            <li><i class="fas fa-check"></i> Priority support</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-primary">Choose Plan</a>
+                    </div>
+                </div>
+
+                <div class="package-card">
+                    <div class="package-header">
+                        <h3>Luxury Care</h3>
+                        <div class="package-price">₹3999<span>/month</span></div>
+                    </div>
+                    <div class="package-content">
+                        <ul class="package-features">
+                            <li><i class="fas fa-check"></i> Weekly plant care visits</li>
+                            <li><i class="fas fa-check"></i> Complete plant health management</li>
+                            <li><i class="fas fa-check"></i> Custom plant arrangements</li>
+                            <li><i class="fas fa-check"></i> 24/7 emergency support</li>
+                            <li><i class="fas fa-check"></i> Plant replacement guarantee</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-outline">Choose Plan</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Give Your Plants the Care They Deserve</h2>
+                <p>Let our plant care experts help your green friends thrive. Contact us today for a personalized care plan.</p>
+                <div class="cta-buttons">
+                    <a href="contact.html" class="btn btn-primary">Get Plant Care Quote</a>
+                    <a href="gardening.html" class="btn btn-secondary">View Gardening Services</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="assets/plant_darbar_footer.png" alt="Plant Darbar" class="footer-logo-image">
+                    </div>
+                    <p>Turning waste into green living. Sustainable plant solutions for modern homes.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/PLANTDARBAR/" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/plant_darbar/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.youtube.com/@PlantDarbar" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="gardening.html">Gardening</a></li>
+                        <li><a href="plant-care.html">Plant Care</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="gardening.html">Garden Design</a></li>
+                        <li><a href="plant-care.html">Plant Care</a></li>
+                        <li><a href="services.html">Consultation</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> plantdarbar@gmail.com</p>
+                        <p><i class="fas fa-phone"></i> +91 80088 88533</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Hyderabad, India</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Plant Darbar. All rights reserved. Made with <i class="fas fa-heart"></i> for nature.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>

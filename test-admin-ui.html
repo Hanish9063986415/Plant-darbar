@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1200, initial-scale=1.0">
+    <title>Test Admin UI Stability - Plant Darbar</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .test-container {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+        .test-button {
+            background: #2d5a27;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #1e3d1a;
+        }
+        .status {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        /* Simulate admin panel styles */
+        .admin-wrapper { max-width: 1200px; margin: 100px auto 40px; padding: 0 20px; }
+        .admin-logo { display: flex; align-items: center; gap: 10px; }
+        .admin-logo img { height: 35px; width: auto; }
+        .admin-card { background: #fff; border: 1px solid var(--border-light); border-radius: 12px; box-shadow: 0 5px 20px var(--shadow-light); padding: 1.5rem; }
+        .admin-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; }
+        .admin-tabs { display:flex; gap:.5rem; flex-wrap:wrap; }
+        .admin-tab { padding:8px 14px; border:1px solid var(--accent-green); background:#fff; border-radius:20px; cursor:pointer; }
+        .admin-tab.active { background: var(--primary-green); color:#fff; border-color: var(--primary-green); }
+        .admin-grid { display:grid; grid-template-columns: 2fr 1fr; gap:1rem; }
+        .admin-list { max-height: 60vh; overflow:auto; border:1px solid var(--border-light); border-radius:10px; }
+        .admin-list table { width:100%; border-collapse: collapse; table-layout: fixed; }
+        .admin-list th, .admin-list td { 
+            border-bottom:1px solid var(--border-light); 
+            padding:.6rem; 
+            text-align:left; 
+            font-size:.95rem; 
+            word-wrap: break-word;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 0;
+        }
+        .admin-list th:nth-child(1), .admin-list td:nth-child(1) { width: 25%; } /* Title */
+        .admin-list th:nth-child(2), .admin-list td:nth-child(2) { width: 15%; } /* Price */
+        .admin-list th:nth-child(3), .admin-list td:nth-child(3) { width: 20%; } /* Category */
+        .admin-list th:nth-child(4), .admin-list td:nth-child(4) { width: 25%; } /* Details */
+        .admin-list th:nth-child(5), .admin-list td:nth-child(5) { width: 15%; } /* Updated */
+        .admin-list th:nth-child(6), .admin-list td:nth-child(6) { width: 10%; } /* Actions */
+        
+        /* Special handling for Details column */
+        .admin-list td:nth-child(4) { 
+            position: relative;
+            cursor: help;
+        }
+        .admin-list td:nth-child(4):hover::after {
+            content: attr(title);
+            position: absolute;
+            bottom: 100%;
+            left: 0;
+            background: #333;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: pre-wrap;
+            max-width: 300px;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        /* Actions column should not truncate */
+        .admin-list td:nth-child(6) {
+            white-space: normal;
+            text-overflow: unset;
+        }
+        
+        .admin-actions button { margin-right:.25rem; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Admin Panel UI Stability Test</h1>
+        <p>This page tests that the admin panel UI remains stable regardless of data length.</p>
+        
+        <div class="test-section">
+            <h3>Test Controls</h3>
+            <button class="test-button" onclick="testShortData()">Test Short Data</button>
+            <button class="test-button" onclick="testLongData()">Test Long Data</button>
+            <button class="test-button" onclick="testVeryLongData()">Test Very Long Data</button>
+            <button class="test-button" onclick="testMixedData()">Test Mixed Data</button>
+            <div id="testStatus"></div>
+        </div>
+
+        <div class="admin-wrapper">
+            <div class="admin-header">
+                <h2>Products</h2>
+            </div>
+            <div class="admin-card">
+                <div class="admin-tabs">
+                    <button class="admin-tab active">Products</button>
+                </div>
+                <div class="admin-grid">
+                    <div>
+                        <div class="admin-list">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Price</th>
+                                        <th>Category</th>
+                                        <th>Details</th>
+                                        <th>Updated</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="testTableBody">
+                                    <!-- Test data will be inserted here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>Add Item</h3>
+                        <p>Form section should remain stable</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const testData = {
+            short: [
+                {
+                    title: "Short Title",
+                    price: "₹100",
+                    category: "Category A",
+                    details: "Short details",
+                    updated: "Today"
+                }
+            ],
+            long: [
+                {
+                    title: "This is a very long product title that should be truncated properly",
+                    price: "₹999",
+                    category: "Very Long Category Name",
+                    details: "This is a very long product details text that should be truncated with ellipsis and show full text on hover",
+                    updated: "9/20/2025, 12:37:03 PM"
+                }
+            ],
+            veryLong: [
+                {
+                    title: "This is an extremely long product title that goes on and on and should definitely be truncated to prevent UI breaking",
+                    price: "₹1,999",
+                    category: "Extremely Long Category Name That Should Be Truncated",
+                    details: "This is an extremely long product details text that contains multiple lines of information and should be truncated with ellipsis. The full text should be visible in a tooltip when hovering over the cell. This text is intentionally very long to test the UI stability and ensure that the table layout remains intact regardless of content length.",
+                    updated: "9/20/2025, 12:37:03 PM"
+                }
+            ],
+            mixed: [
+                {
+                    title: "Short",
+                    price: "₹100",
+                    category: "A",
+                    details: "Short details",
+                    updated: "Today"
+                },
+                {
+                    title: "This is a medium length product title",
+                    price: "₹500",
+                    category: "Medium Category",
+                    details: "Medium length details that should be handled properly",
+                    updated: "Yesterday"
+                },
+                {
+                    title: "This is an extremely long product title that should be truncated to prevent UI breaking and maintain proper table layout",
+                    price: "₹2,999",
+                    category: "Very Long Category Name That Should Be Truncated",
+                    details: "This is an extremely long product details text that contains multiple lines of information and should be truncated with ellipsis. The full text should be visible in a tooltip when hovering over the cell. This text is intentionally very long to test the UI stability and ensure that the table layout remains intact regardless of content length. Additional text to make it even longer and test the robustness of the UI design.",
+                    updated: "9/20/2025, 12:37:03 PM"
+                }
+            ]
+        };
+
+        function renderTable(data) {
+            const tbody = document.getElementById('testTableBody');
+            tbody.innerHTML = '';
+            
+            data.forEach(item => {
+                const tr = document.createElement('tr');
+                const cells = [
+                    item.title,
+                    item.price,
+                    item.category,
+                    item.details,
+                    item.updated,
+                    '<button class="btn btn-outline"><i class="fas fa-edit"></i></button> <button class="btn btn-outline"><i class="fas fa-trash"></i></button>'
+                ];
+                
+                cells.forEach((c, idx) => {
+                    const td = document.createElement('td');
+                    if (idx === cells.length - 1) {
+                        td.className = 'admin-actions';
+                        td.innerHTML = c;
+                    } else {
+                        td.textContent = c;
+                        if (idx === 3) { // Details column
+                            td.title = item.details;
+                        }
+                    }
+                    tr.appendChild(td);
+                });
+                
+                tbody.appendChild(tr);
+            });
+        }
+
+        function testShortData() {
+            renderTable(testData.short);
+            document.getElementById('testStatus').innerHTML = '<div class="status success">✓ Short data loaded - UI should be stable</div>';
+        }
+
+        function testLongData() {
+            renderTable(testData.long);
+            document.getElementById('testStatus').innerHTML = '<div class="status success">✓ Long data loaded - UI should remain stable with truncation</div>';
+        }
+
+        function testVeryLongData() {
+            renderTable(testData.veryLong);
+            document.getElementById('testStatus').innerHTML = '<div class="status success">✓ Very long data loaded - UI should remain stable with proper truncation and tooltips</div>';
+        }
+
+        function testMixedData() {
+            renderTable(testData.mixed);
+            document.getElementById('testStatus').innerHTML = '<div class="status success">✓ Mixed data loaded - UI should handle different lengths properly</div>';
+        }
+
+        // Initial load
+        testShortData();
+    </script>
+</body>
+</html>

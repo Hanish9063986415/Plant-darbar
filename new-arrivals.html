@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Arrivals - Plant Darbar</title>
+    <link rel="icon" type="image/png" href="assets/fevicon.png">
+    <link rel="shortcut icon" type="image/png" href="assets/fevicon.png">
+    <link rel="apple-touch-icon" href="assets/fevicon.png">
+    <link rel="stylesheet" href="styles/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="assets/Plant Darbar Logo.png" alt="Plant Darbar" class="logo-image">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li class="dropdown">
+                    <a href="products.html" class="nav-link">Products <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="products.html">All Products</a>
+                        <a href="products.html?category=bottles">Bottles</a>
+                        <a href="products.html?category=jars">Jars</a>
+                        <a href="repurposed.html">Repurposed</a>
+                    </div>
+                </li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="plant-news.html" class="nav-link">Plant News</a></li>
+                <li><a href="new-arrivals.html" class="nav-link active">New Arrivals</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>New Arrivals</h1>
+            <p>Discover our latest collection of beautiful plants in upcycled containers</p>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> <i class="fas fa-chevron-right"></i> <span>New Arrivals</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hero Banner -->
+    <section class="new-arrivals-hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h2>Fresh Additions to Our Green Family</h2>
+                    <p>Be the first to bring home our newest plant varieties, each carefully selected and paired with beautifully upcycled containers that tell a story of sustainability.</p>
+                    <div class="arrival-stats">
+                        <div class="stat">
+                            <span class="number">15</span>
+                            <span class="label">New Plants This Month</span>
+                        </div>
+                        <div class="stat">
+                            <span class="number">8</span>
+                            <span class="label">Exclusive Varieties</span>
+                        </div>
+                        <div class="stat">
+                            <span class="number">100%</span>
+                            <span class="label">Eco-Friendly Containers</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="floating-elements">
+                        <div class="element element-1">
+                            <i class="fas fa-leaf"></i>
+                            <span>New</span>
+                        </div>
+                        <div class="element element-2">
+                            <i class="fas fa-seedling"></i>
+                            <span>Fresh</span>
+                        </div>
+                        <div class="element element-3">
+                            <i class="fas fa-spa"></i>
+                            <span>Unique</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Arrivals Grid -->
+    <section class="new-arrivals-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Latest Additions</h2>
+            </div>
+
+            <div class="new-arrivals-grid" id="newArrivalsGrid">
+                <!-- Featured New Arrival -->
+                <div class="new-arrival-card featured" data-price="799" data-date="2024-03-15">
+                    <div class="card-badges">
+                        <span class="badge new-arrival">New Arrival</span>
+                        <span class="badge featured">Featured</span>
+                    </div>
+                    <div class="card-image">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="arrival-date">Added 3 days ago</div>
+                        <h3>Royal Fiddle Leaf Fig</h3>
+                        <p>Majestic indoor tree in a hand-painted vintage ceramic pot. Perfect statement piece for modern homes.</p>
+                        <div class="card-features">
+                            <span class="feature"><i class="fas fa-home"></i> Indoor</span>
+                            <span class="feature"><i class="fas fa-star"></i> Premium</span>
+                            <span class="feature"><i class="fas fa-recycle"></i> Upcycled Pot</span>
+                        </div>
+                        <div class="card-pricing">
+                            <span class="price">₹799</span>
+                            <span class="original-price">₹999</span>
+                            <span class="discount">20% OFF</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-primary add-to-cart">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="btn btn-outline quick-view" data-id="1">
+                                <i class="fas fa-eye"></i> Quick View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Regular New Arrivals -->
+                <div class="new-arrival-card" data-price="349" data-date="2024-03-14">
+                    <div class="card-badges">
+                        <span class="badge new">New</span>
+                    </div>
+                    <div class="card-image">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="arrival-date">Added 4 days ago</div>
+                        <h3>Variegated Pothos</h3>
+                        <p>Beautiful trailing plant in a repurposed glass wine bottle. Perfect for hanging displays.</p>
+                        <div class="card-features">
+                            <span class="feature"><i class="fas fa-home"></i> Indoor</span>
+                            <span class="feature"><i class="fas fa-tint"></i> Low Water</span>
+                        </div>
+                        <div class="card-pricing">
+                            <span class="price">₹349</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-primary add-to-cart">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="btn btn-outline quick-view" data-id="1">
+                                <i class="fas fa-eye"></i> Quick View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="new-arrival-card" data-price="249" data-date="2024-03-13">
+                    <div class="card-badges">
+                        <span class="badge new">New</span>
+                        <span class="badge limited">Limited</span>
+                    </div>
+                    <div class="card-image">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="arrival-date">Added 5 days ago</div>
+                        <h3>Mini Cactus Garden</h3>
+                        <p>Adorable collection of 3 cacti in a upcycled tin container with decorative stones.</p>
+                        <div class="card-features">
+                            <span class="feature"><i class="fas fa-sun"></i> Bright Light</span>
+                            <span class="feature"><i class="fas fa-leaf"></i> Low Maintenance</span>
+                        </div>
+                        <div class="card-pricing">
+                            <span class="price">₹249</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-primary add-to-cart">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="btn btn-outline quick-view" data-id="1">
+                                <i class="fas fa-eye"></i> Quick View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="new-arrival-card" data-price="449" data-date="2024-03-12">
+                    <div class="card-badges">
+                        <span class="badge new">New</span>
+                    </div>
+                    <div class="card-image">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="arrival-date">Added 1 week ago</div>
+                        <h3>Peace Lily Arrangement</h3>
+                        <p>Elegant flowering plant in a handcrafted ceramic vase with natural fiber accents.</p>
+                        <div class="card-features">
+                            <span class="feature"><i class="fas fa-flower"></i> Flowering</span>
+                            <span class="feature"><i class="fas fa-shield-alt"></i> Air Purifier</span>
+                        </div>
+                        <div class="card-pricing">
+                            <span class="price">₹449</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-primary add-to-cart">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="btn btn-outline quick-view" data-id="1">
+                                <i class="fas fa-eye"></i> Quick View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="new-arrival-card" data-price="199" data-date="2024-03-11">
+                    <div class="card-badges">
+                        <span class="badge new">New</span>
+                        <span class="badge bestseller">Best Seller</span>
+                    </div>
+                    <div class="card-image">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="arrival-date">Added 1 week ago</div>
+                        <h3>Herb Starter Kit</h3>
+                        <p>Fresh basil, mint, and oregano in recycled yogurt containers. Perfect for kitchen gardening.</p>
+                        <div class="card-features">
+                            <span class="feature"><i class="fas fa-utensils"></i> Edible</span>
+                            <span class="feature"><i class="fas fa-home"></i> Kitchen Garden</span>
+                        </div>
+                        <div class="card-pricing">
+                            <span class="price">₹199</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-primary add-to-cart">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="btn btn-outline quick-view" data-id="1">
+                                <i class="fas fa-eye"></i> Quick View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="new-arrival-card" data-price="599" data-date="2024-03-10">
+                    <div class="card-badges">
+                        <span class="badge new">New</span>
+                    </div>
+                    <div class="card-image">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="arrival-date">Added 2 weeks ago</div>
+                        <h3>Monstera Deliciosa</h3>
+                        <p>Stunning split-leaf beauty in a vintage copper pot with drainage system.</p>
+                        <div class="card-features">
+                            <span class="feature"><i class="fas fa-home"></i> Indoor</span>
+                            <span class="feature"><i class="fas fa-expand"></i> Fast Growing</span>
+                        </div>
+                        <div class="card-pricing">
+                            <span class="price">₹599</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-primary add-to-cart">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="btn btn-outline quick-view" data-id="1">
+                                <i class="fas fa-eye"></i> Quick View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load More -->
+            <div class="load-more-container">
+                <button class="btn btn-outline load-more-btn">
+                    <i class="fas fa-plus"></i> Load More New Arrivals
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coming Soon Section -->
+    <section class="coming-soon">
+        <div class="container">
+            <h2 class="section-title">Coming Soon</h2>
+            <p class="section-subtitle">Get notified when these exciting new varieties arrive</p>
+            
+            <div class="coming-soon-grid">
+                <div class="coming-soon-item">
+                    <div class="coming-soon-image">
+                        <i class="fas fa-clock"></i>
+                        <div class="arrival-countdown">
+                            <span>Expected: March 20</span>
+                        </div>
+                    </div>
+                    <h4>Rare Orchid Collection</h4>
+                    <p>Exotic orchids in handcrafted bamboo containers</p>
+                    <button class="btn btn-outline notify-btn">Notify Me</button>
+                </div>
+                
+                <div class="coming-soon-item">
+                    <div class="coming-soon-image">
+                        <i class="fas fa-clock"></i>
+                        <div class="arrival-countdown">
+                            <span>Expected: March 22</span>
+                        </div>
+                    </div>
+                    <h4>Vertical Garden Kits</h4>
+                    <p>Complete vertical gardening solutions for small spaces</p>
+                    <button class="btn btn-outline notify-btn">Notify Me</button>
+                </div>
+                
+                <div class="coming-soon-item">
+                    <div class="coming-soon-image">
+                        <i class="fas fa-clock"></i>
+                        <div class="arrival-countdown">
+                            <span>Expected: March 25</span>
+                        </div>
+                    </div>
+                    <h4>Bonsai Starter Set</h4>
+                    <p>Traditional bonsai trees with care guides and tools</p>
+                    <button class="btn btn-outline notify-btn">Notify Me</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="assets/plant_darbar_footer.png" alt="Plant Darbar" class="footer-logo-image">
+                    </div>
+                    <p>Turning waste into green living. Sustainable plant solutions for modern homes.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/PLANTDARBAR/" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/plant_darbar/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.youtube.com/@PlantDarbar" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="new-arrivals.html">New Arrivals</a></li>
+                        <li><a href="repurposed.html">Repurposed</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="services.html">Organic Nutrients</a></li>
+                        <li><a href="services.html">Care Tips</a></li>
+                        <li><a href="services.html">Gardening Services</a></li>
+                        <li><a href="contact.html">Consultation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> plantdarbar@gmail.com</p>
+                        <p><i class="fas fa-phone"></i> +91 93926 68228</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Hyderabad, India</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Plant Darbar. All rights reserved. Made with <i class="fas fa-heart"></i> for nature.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/main.js"></script>
+    <script src="scripts/services-dynamic.js"></script>
+    <script src="scripts/new-arrivals.js"></script>
+</body>
+</html>
