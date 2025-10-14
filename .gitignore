@@ -86,3 +86,4 @@ data/db.json
 # Uploads (keep structure but ignore actual files)
 uploads/*
 !uploads/.gitkeep
+.vercel

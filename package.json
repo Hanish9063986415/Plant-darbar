@@ -5,7 +5,11 @@
   "description": "Plant Darbar website with admin panel backend",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "start:supabase": "node server-supabase.js",
+    "migrate": "node migrate-to-supabase.js",
+    "dev": "node server.js",
+    "dev:supabase": "node server-supabase.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.58.0",
