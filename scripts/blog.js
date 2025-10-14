@@ -129,10 +129,10 @@ document.addEventListener('DOMContentLoaded', async function() {
             return;
         }
 
-        // Render articles in simple two-column layout (image + content)
+        // Render articles in vertical card layout
         articlesContainer.innerHTML = articlesToShow.map((article, index) => `
             <article class="news-article-simple" data-category="${article.category || 'care-tips'}" data-id="${article.id}">
-                <div class="article-content-wrapper ${index % 2 === 0 ? 'image-left' : 'image-right'}">
+                <div class="article-content-wrapper">
                     <div class="article-image-section">
                         <div class="article-image">
                             ${article.image ? 

@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     const loadMoreBtn = document.querySelector('.load-more-btn');
     const notifyButtons = document.querySelectorAll('.notify-btn');
     
-    let visibleCardsCount = 6;
+    let visibleCardsCount = 999; // Show all new arrival products
 
     // Hydrate arrivals from API - now using products with new_arrival tag
     try {

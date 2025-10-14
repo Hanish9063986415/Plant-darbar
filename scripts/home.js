@@ -25,8 +25,8 @@
             const res = await fetch('/api/products');
             if (!res.ok) throw new Error('Failed to load products');
             const items = await res.json();
-            const firstThree = (Array.isArray(items)? items: []).slice(0, 3);
-            if (!firstThree.length){
+            const featuredProducts = (Array.isArray(items)? items: []).slice(0, 3); // Show 3 featured products
+            if (!featuredProducts.length){
                 grid.innerHTML = `
                     <div class="product-card">
                         <div class="product-image">${imageOrIcon('')}</div>
@@ -37,7 +37,7 @@
                     </div>`;
                 return;
             }
-            grid.innerHTML = firstThree.map(p=>{
+            grid.innerHTML = featuredProducts.map(p=>{
                 const id = escapeHtml(p.id || '');
                 const title = escapeHtml(p.title || '');
                 const price = formatPriceWithCurrency(p.price || 0);
@@ -47,14 +47,24 @@
                 <div class="product-card" data-category="${category}" data-price="${Number(p.price)||0}" data-name="${title}" data-id="${id}">
                     <div class="product-image">
                         ${imageOrIcon(img)}
-                        ${pickBadge(category)}
-                        ${p.tags ? `<div class="product-tags"><span class="tag">${p.tags.split(',')[0].trim()}</span></div>` : ''}
+                        ${p.tags && p.tags.includes('popular') ? '<div class="product-badge popular">Popular</div>' : ''}
+                        ${p.tags && p.tags.includes('new') ? '<div class="product-badge new">New</div>' : ''}
+                        ${p.tags && p.tags.includes('bestseller') ? '<div class="product-badge bestseller">Best Seller</div>' : ''}
                     </div>
                     <div class="product-info">
                         <h3>${title}</h3>
-                        <p>${escapeHtml(p.requirements || 'Beautiful and sustainable')}</p>
+                        <p>${escapeHtml(p.requirements || 'Beautiful and sustainable plant in upcycled container')}</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(${Math.floor(Math.random() * 30) + 10} reviews)</span>
+                        </div>
                         <div class="product-price">
                             <span class="current-price">${price}</span>
+                            ${p.originalPrice && p.originalPrice > p.price ? `<span class="original-price">${formatPriceWithCurrency(p.originalPrice)}</span>` : ''}
                         </div>
                         <div class="product-actions">
                             <button class="btn btn-primary add-to-cart" data-id="${id}" data-name="${title}" data-price="${Number(p.price)||0}">

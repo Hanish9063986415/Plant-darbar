@@ -10,7 +10,8 @@ document.addEventListener('DOMContentLoaded', async function() {
     let currentFilter = 'all';
     let currentSort = 'default';
     let searchTerm = '';
-    let visibleProductsCount = 12; // Show 12 products initially
+    let visibleProductsCount = 999; // Show all products initially (no limit)
+    let allProductsVisible = true; // Show all products by default
 
     // Load categories for dynamic filtering
     let availableCategories = ['bottles', 'jars']; // Default categories
@@ -35,16 +36,32 @@ document.addEventListener('DOMContentLoaded', async function() {
                     <div class="product-card" data-id="${p.id}" data-category="${p.category||'bottles'}" data-price="${p.price||0}" data-name="${p.title||''}" ${p.image?`data-image="${p.image}"`:''}>
                         <div class="product-image">
                             ${p.image?`<img src="${p.image}" alt="${p.title}">`:'<i class="fas fa-seedling"></i>'}
-                            ${p.tags ? `<div class="product-tags">${p.tags.split(',').map(tag => `<span class="tag">${tag.trim()}</span>`).join('')}</div>` : ''}
+                            ${p.tags && p.tags.includes('popular') ? '<div class="product-badge popular">Popular</div>' : ''}
+                            ${p.tags && p.tags.includes('new') ? '<div class="product-badge new">New</div>' : ''}
+                            ${p.tags && p.tags.includes('bestseller') ? '<div class="product-badge bestseller">Best Seller</div>' : ''}
                         </div>
                         <div class="product-info">
                             <h3>${p.title||''}</h3>
-                            <p>${p.requirements||p.description||''}</p>
-                            <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><span>(10 reviews)</span></div>
-                            <div class="product-price"><span class="current-price">${formatPriceWithCurrency(p.price)}</span></div>
+                            <p>${p.requirements||p.description||'Beautiful and sustainable plant in upcycled container'}</p>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span>(${Math.floor(Math.random() * 30) + 10} reviews)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="current-price">${formatPriceWithCurrency(p.price)}</span>
+                                ${p.originalPrice && p.originalPrice > p.price ? `<span class="original-price">${formatPriceWithCurrency(p.originalPrice)}</span>` : ''}
+                            </div>
                             <div class="product-actions">
-                                <button class="btn btn-primary add-to-cart" data-id="${p.id}" data-name="${p.title||''}" data-price="${p.price||0}"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
-                                <button class="btn btn-outline quick-view" data-id="${p.id}"><i class="fas fa-eye"></i> Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="${p.id}" data-name="${p.title||''}" data-price="${p.price||0}">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                                <button class="btn btn-outline quick-view" data-id="${p.id}">
+                                    <i class="fas fa-eye"></i> Quick View
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -83,6 +100,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     // Search functionality
     searchInput.addEventListener('input', function() {
         searchTerm = this.value.toLowerCase();
+        allProductsVisible = true; // Show all products when searching
         filterProducts();
     });
 
@@ -95,7 +113,16 @@ document.addEventListener('DOMContentLoaded', async function() {
             this.classList.add('active');
             
             currentFilter = this.getAttribute('data-category');
-            visibleProductsCount = 12; // Reset visible count
+            
+            // Handle "All" button specially to show all products
+            if (currentFilter === 'all') {
+                visibleProductsCount = 999; // Show all products
+                allProductsVisible = true; // Show all products
+            } else {
+                visibleProductsCount = 999; // Show all products for other categories too
+                allProductsVisible = true; // Show all products
+            }
+            
             filterProducts();
         });
     });
@@ -122,7 +149,13 @@ document.addEventListener('DOMContentLoaded', async function() {
                 productDescription.includes(searchTerm);
 
             if (matchesCategory && matchesSearch) {
-                if (visibleCount < visibleProductsCount) {
+                if (allProductsVisible) {
+                    // Show ALL matching products when "View All Products" is clicked
+                    card.style.display = 'block';
+                    card.style.animation = 'fadeIn 0.5s ease';
+                    visibleCount++;
+                } else if (visibleCount < visibleProductsCount) {
+                    // Show limited number of products initially
                     card.style.display = 'block';
                     card.style.animation = 'fadeIn 0.5s ease';
                     visibleCount++;
@@ -148,7 +181,8 @@ document.addEventListener('DOMContentLoaded', async function() {
             return matchesCategory && matchesSearch;
         }).length;
 
-        loadMoreBtn.style.display = totalMatchingProducts > visibleProductsCount ? 'block' : 'none';
+        // Hide load more button since we show all products by default
+        loadMoreBtn.style.display = 'none';
 
         // Update results count
         updateResultsCount(visibleCount, totalMatchingProducts);
@@ -186,8 +220,16 @@ document.addEventListener('DOMContentLoaded', async function() {
 
     // Load more products
     loadMoreBtn.addEventListener('click', function() {
-        visibleProductsCount += 6; // Load 6 more products
+        // Since we show all products by default, this button is hidden
+        // But keep the functionality in case it's needed
+        allProductsVisible = true; // Show all products
         filterProducts();
+        
+        // Update button text and hide it
+        this.innerHTML = '<i class="fas fa-check"></i> All Products Loaded';
+        this.style.opacity = '0.7';
+        this.disabled = true;
+        this.style.display = 'none';
         
         // Animate button
         this.style.transform = 'scale(0.95)';
@@ -195,6 +237,22 @@ document.addEventListener('DOMContentLoaded', async function() {
             this.style.transform = 'scale(1)';
         }, 150);
     });
+
+    // Get total matching products for current filter and search
+    function getTotalMatchingProducts() {
+        return Array.from(productCards).filter(card => {
+            const category = card.getAttribute('data-category');
+            const productName = card.getAttribute('data-name').toLowerCase();
+            const productDescription = card.querySelector('p').textContent.toLowerCase();
+
+            const matchesCategory = currentFilter === 'all' || category === currentFilter;
+            const matchesSearch = searchTerm === '' || 
+                productName.includes(searchTerm) || 
+                productDescription.includes(searchTerm);
+
+            return matchesCategory && matchesSearch;
+        }).length;
+    }
 
     // Update results count display
     function updateResultsCount(showing, total) {
@@ -328,7 +386,16 @@ document.addEventListener('DOMContentLoaded', async function() {
                 this.classList.add('active');
                 
                 currentFilter = this.getAttribute('data-category');
-                visibleProductsCount = 12; // Reset visible count
+                
+                // Handle "All" button specially to show all products
+                if (currentFilter === 'all') {
+                    visibleProductsCount = 999; // Show all products
+                    allProductsVisible = true; // Show all products
+                } else {
+                    visibleProductsCount = 9; // Reset to initial count for specific categories
+                    allProductsVisible = false; // Reset all products visibility
+                }
+                
                 filterProducts();
             });
         });

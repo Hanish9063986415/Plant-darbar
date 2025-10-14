@@ -29,22 +29,117 @@ function formatPriceWithCurrency(price) {
     return formatPrice(price, config.symbol);
 }
 
-// Mobile Navigation Toggle
+// Enhanced Mobile Navigation Toggle
 const hamburger = document.querySelector('.hamburger');
 const navMenu = document.querySelector('.nav-menu');
 const navLinks = document.querySelectorAll('.nav-link');
+const body = document.body;
 
+// Add smooth opening animation
 hamburger.addEventListener('click', () => {
     hamburger.classList.toggle('active');
     navMenu.classList.toggle('active');
+    
+    // Prevent body scroll when menu is open
+    if (navMenu.classList.contains('active')) {
+        body.style.overflow = 'hidden';
+        // Add backdrop blur effect
+        document.body.classList.add('nav-open');
+    } else {
+        body.style.overflow = '';
+        document.body.classList.remove('nav-open');
+    }
 });
 
-// Close mobile menu when clicking on a link
-navLinks.forEach(link => {
-    link.addEventListener('click', () => {
+// Enhanced dropdown functionality
+const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
+dropdownToggles.forEach(toggle => {
+    toggle.addEventListener('click', (e) => {
+        e.preventDefault();
+        const dropdown = toggle.nextElementSibling;
+        const isActive = dropdown.classList.contains('active');
+        
+        // Close all other dropdowns
+        document.querySelectorAll('.dropdown-content.active').forEach(drop => {
+            if (drop !== dropdown) {
+                drop.classList.remove('active');
+            }
+        });
+        
+        // Toggle current dropdown
+        dropdown.classList.toggle('active', !isActive);
+    });
+});
+
+// Enhanced link click handling with smooth transitions
+navLinks.forEach((link, index) => {
+    link.addEventListener('click', (e) => {
+        // Skip dropdown toggles
+        if (link.classList.contains('dropdown-toggle')) {
+            return;
+        }
+        
+        // Add click animation
+        link.style.transform = 'scale(0.95)';
+        setTimeout(() => {
+            link.style.transform = '';
+        }, 150);
+        
+        // Close menu with delay for smooth transition
+        setTimeout(() => {
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('active');
+            body.style.overflow = '';
+            document.body.classList.remove('nav-open');
+        }, 200);
+        
+        // Handle internal navigation
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('#')) {
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) {
+                setTimeout(() => {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }, 300);
+            }
+        }
+    });
+});
+
+// Close menu when clicking outside
+document.addEventListener('click', (e) => {
+    if (navMenu.classList.contains('active') && 
+        !navMenu.contains(e.target) && 
+        !hamburger.contains(e.target)) {
         hamburger.classList.remove('active');
         navMenu.classList.remove('active');
-    });
+        body.style.overflow = '';
+        document.body.classList.remove('nav-open');
+    }
+});
+
+// Close menu on escape key
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+        body.style.overflow = '';
+        document.body.classList.remove('nav-open');
+    }
+});
+
+// Smooth scrolling for the navigation menu
+navMenu.addEventListener('scroll', () => {
+    // Add subtle shadow when scrolling
+    if (navMenu.scrollTop > 0) {
+        navMenu.style.boxShadow = '0 15px 35px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(0, 0, 0, 0.1)';
+    } else {
+        navMenu.style.boxShadow = '0 15px 35px rgba(0, 0, 0, 0.1)';
+    }
 });
 
 // Smooth scrolling for anchor links
